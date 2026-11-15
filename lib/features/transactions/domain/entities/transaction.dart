@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'category.dart';
 
 class Transaction extends Equatable {
-  final String id;
+  final int id;
   final String title;
   final Category category;
 

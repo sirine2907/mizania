@@ -1,17 +1,56 @@
 import 'package:get_it/get_it.dart';
 
-import 'features/home/data/datasources/home_local_data_source.dart';
-import 'features/home/data/repositories/home_repository_impl.dart';
-import 'features/home/domain/repositories/home_repository.dart';
-import 'features/home/domain/usecases/get_home_overview.dart';
+import 'core/database/app_database.dart';
+import 'features/home/domain/usecases/watch_home_overview.dart';
 import 'features/home/presentation/bloc/home_bloc.dart';
+import 'features/profile/data/datasources/profile_local_data_source.dart';
+import 'features/profile/data/repositories/profile_repository_impl.dart';
+import 'features/profile/domain/repositories/profile_repository.dart';
+import 'features/profile/domain/usecases/save_profile.dart';
+import 'features/profile/domain/usecases/watch_profile.dart';
+import 'features/transactions/data/datasources/transaction_local_data_source.dart';
+import 'features/transactions/data/repositories/transaction_repository_impl.dart';
+import 'features/transactions/domain/repositories/transaction_repository.dart';
+import 'features/transactions/domain/usecases/add_transaction.dart';
+import 'features/transactions/domain/usecases/delete_transaction.dart';
+import 'features/transactions/domain/usecases/get_categories.dart';
 
 final sl = GetIt.instance;
 
-Future<void> initDependencies() async {
+/// Tests pass their own in-memory [database].
+Future<void> initDependencies({AppDatabase? database}) async {
+  // Core
+  sl.registerLazySingleton<AppDatabase>(() => database ?? AppDatabase.open());
+
+  // Profile
+  sl.registerLazySingleton<ProfileLocalDataSource>(
+    () => ProfileLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => WatchProfile(sl()));
+  sl.registerLazySingleton(() => SaveProfile(sl()));
+
+  // Transactions
+  sl.registerLazySingleton<TransactionLocalDataSource>(
+    () => TransactionLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<TransactionRepository>(
+    () => TransactionRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton(() => AddTransaction(sl()));
+  sl.registerLazySingleton(() => DeleteTransaction(sl()));
+  sl.registerLazySingleton(() => RestoreTransaction(sl()));
+  sl.registerLazySingleton(() => GetCategories(sl()));
+
   // Home
-  sl.registerFactory(() => HomeBloc(getHomeOverview: sl()));
-  sl.registerLazySingleton(() => GetHomeOverview(sl()));
-  sl.registerLazySingleton<HomeRepository>(() => HomeRepositoryImpl(sl()));
-  sl.registerLazySingleton<HomeLocalDataSource>(() => HomeLocalDataSourceImpl());
+  sl.registerLazySingleton(
+    () => WatchHomeOverview(profiles: sl(), transactions: sl()),
+  );
+  sl.registerFactory(
+    () => HomeBloc(
+      watchHomeOverview: sl(),
+      deleteTransaction: sl(),
+      restoreTransaction: sl(),
+    ),
+  );
 }

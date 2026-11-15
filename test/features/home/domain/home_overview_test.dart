@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizania/features/home/domain/entities/category.dart';
 import 'package:mizania/features/home/domain/entities/home_overview.dart';
-import 'package:mizania/features/home/domain/entities/transaction.dart';
+import 'package:mizania/features/transactions/domain/entities/category.dart';
+import 'package:mizania/features/transactions/domain/entities/transaction.dart';
 
 void main() {
   const cafe = Category(
@@ -11,8 +11,24 @@ void main() {
     tone: CategoryTone.coral,
   );
 
+  final morningCoffee = Transaction(
+    id: 1,
+    title: 'Café Mestiri',
+    category: cafe,
+    amount: -2500,
+    date: DateTime(2025, 10, 30, 9, 24),
+  );
+  final lateCoffee = Transaction(
+    id: 2,
+    title: 'Café Mestiri',
+    category: cafe,
+    amount: -30750,
+    date: DateTime(2025, 10, 30, 16),
+  );
+
   HomeOverview buildOverview({
     int income = 1800000,
+    int extraIncome = 0,
     int spent = 554500,
     DateTime? nextPayday,
     List<Transaction> transactions = const [],
@@ -21,6 +37,7 @@ void main() {
       userName: 'Yasmine',
       today: DateTime(2025, 10, 30, 18),
       monthlyIncome: income,
+      extraIncome: extraIncome,
       spentThisMonth: spent,
       nextPayday: nextPayday ?? DateTime(2025, 11, 11),
       quickCategories: const [cafe],
@@ -32,8 +49,20 @@ void main() {
     expect(buildOverview().leftThisMonth, 1245500);
   });
 
+  test('extra income counts on top of the salary', () {
+    final overview = buildOverview(extraIncome: 200000);
+
+    expect(overview.availableThisMonth, 2000000);
+    expect(overview.leftThisMonth, 1445500);
+  });
+
   test('spent percent is rounded like the design (31%)', () {
     expect(buildOverview().spentPercent, 31);
+  });
+
+  test('no income yet: full bar as soon as something is spent', () {
+    expect(buildOverview(income: 0, spent: 0).spentPercent, 0);
+    expect(buildOverview(income: 0, spent: 5000).spentRatio, 1);
   });
 
   test('counts calendar days until payday, ignoring the hour', () {
@@ -56,24 +85,17 @@ void main() {
   });
 
   test('today total adds every transaction of the day', () {
-    final overview = buildOverview(
-      transactions: [
-        Transaction(
-          id: '1',
-          title: 'Café Mestiri',
-          category: cafe,
-          amount: -2500,
-          date: DateTime(2025, 10, 30, 9, 24),
-        ),
-        Transaction(
-          id: '2',
-          title: 'Café Mestiri',
-          category: cafe,
-          amount: -30750,
-          date: DateTime(2025, 10, 30, 16),
-        ),
-      ],
-    );
+    final overview = buildOverview(transactions: [morningCoffee, lateCoffee]);
     expect(overview.todayTotal, -33250);
+  });
+
+  test('withoutTransaction hides a row and gives the money back', () {
+    final overview = buildOverview(transactions: [morningCoffee, lateCoffee]);
+
+    final after = overview.withoutTransaction(lateCoffee);
+
+    expect(after.todayTransactions, [morningCoffee]);
+    expect(after.spentThisMonth, 554500 - 30750);
+    expect(after.leftThisMonth, 1245500 + 30750);
   });
 }

@@ -1,40 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mizania/core/database/app_database.dart';
 import 'package:mizania/core/theme/app_theme.dart';
-import 'package:mizania/features/home/data/datasources/home_local_data_source.dart';
-import 'package:mizania/features/home/data/repositories/home_repository_impl.dart';
-import 'package:mizania/features/home/domain/usecases/get_home_overview.dart';
 import 'package:mizania/features/home/presentation/bloc/home_bloc.dart';
 import 'package:mizania/features/home/presentation/pages/home_page.dart';
 
+import '../../../helpers/figma_seed.dart';
+import '../../../helpers/home_harness.dart';
+import '../../../helpers/test_database.dart';
+
 void main() {
-  HomeBloc buildBloc() {
-    final repository = HomeRepositoryImpl(HomeLocalDataSourceImpl());
-    return HomeBloc(
-      getHomeOverview: GetHomeOverview(repository),
-      clock: () => DateTime(2025, 10, 30, 18),
-    );
-  }
+  late AppDatabase db;
 
   Future<void> pumpHome(WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final bloc = buildBloc()..add(const HomeStarted());
-    addTearDown(bloc.close);
+    db = createTestDatabase();
+    await tester.runAsync(() => seedFigmaHome(db));
+
+    final bloc = buildHomeBloc(db, figmaToday)..add(const HomeStarted());
 
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light(),
-        home: BlocProvider.value(value: bloc, child: const HomeView()),
+        home: BlocProvider(create: (_) => bloc, child: const HomeView()),
       ),
     );
-    await tester.pumpAndSettle();
+    await pumpUntilFound(tester, find.text('Café Mestiri'));
   }
 
-  testWidgets('shows the month balance from the sample data', (tester) async {
+  testWidgets('shows the month balance from the database', (tester) async {
     await pumpHome(tester);
 
     expect(find.text('Asslema, Yasmine 👋'), findsOneWidget);
@@ -44,23 +42,33 @@ void main() {
     expect(find.text('of 1 800,000 DT · 31% spent'), findsOneWidget);
     expect(find.text('12 days'), findsOneWidget);
     expect(find.text('103,790 DT'), findsOneWidget);
+
+    await closeAfterTest(tester, db);
   });
 
   testWidgets('lists today transactions with their total', (tester) async {
     await pumpHome(tester);
 
     expect(find.text('-33,250 DT'), findsOneWidget);
-    expect(find.text('Café Mestiri'), findsOneWidget);
     expect(find.text('Transport · 12:10'), findsOneWidget);
     expect(find.text('-18,750 DT'), findsOneWidget);
+
+    await closeAfterTest(tester, db);
   });
 
-  testWidgets('tapping another tab says it is coming soon', (tester) async {
+  testWidgets('swiping a row deletes it and undo brings it back', (tester) async {
     await pumpHome(tester);
 
-    await tester.tap(find.text('Stats'));
-    await tester.pump();
+    await tester.drag(find.text('Marché Central'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
 
-    expect(find.text('This tab is coming soon'), findsOneWidget);
+    expect(find.text('Marché Central'), findsNothing);
+    expect(find.text('-14,500 DT'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await pumpUntilFound(tester, find.text('Marché Central'));
+    expect(find.text('-33,250 DT'), findsOneWidget);
+
+    await closeAfterTest(tester, db);
   });
 }

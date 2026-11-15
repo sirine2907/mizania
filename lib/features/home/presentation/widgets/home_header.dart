@@ -12,7 +12,10 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = userName.isEmpty ? '?' : userName[0].toUpperCase();
+    // The name step of onboarding can be skipped
+    final hasName = userName.trim().isNotEmpty;
+    final initial = hasName ? userName.trim()[0].toUpperCase() : '🙂';
+    final greeting = hasName ? 'Asslema, ${userName.trim()} 👋' : 'Asslema 👋';
 
     return Row(
       children: [
@@ -22,7 +25,7 @@ class HomeHeader extends StatelessWidget {
             children: [
               // "Asslema" is how we say hello in Tunisia
               Text(
-                'Asslema, $userName 👋',
+                greeting,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.h2.copyWith(color: AppColors.ink),

@@ -1,0 +1,84 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mizania/core/database/app_database.dart';
+import 'package:mizania/features/profile/data/datasources/profile_local_data_source.dart';
+import 'package:mizania/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:mizania/features/profile/domain/entities/user_profile.dart';
+import 'package:mizania/features/transactions/data/datasources/transaction_local_data_source.dart';
+import 'package:mizania/features/transactions/data/repositories/transaction_repository_impl.dart';
+import 'package:mizania/features/transactions/domain/entities/category.dart';
+
+/// "Now" in the Figma Home frame: Thursday 30 October 2025, evening.
+final figmaToday = DateTime(2025, 10, 30, 18);
+
+/// Fills [db] with the data behind the Figma Home frame: Yasmine is paid
+/// 1 800,000 DT on the 11th, has spent 554,500 DT this pay month, 33,250 DT
+/// of it today.
+Future<void> seedFigmaHome(AppDatabase db) async {
+  final profiles = ProfileRepositoryImpl(ProfileLocalDataSourceImpl(db));
+  await profiles.saveProfile(
+    const UserProfile(name: 'Yasmine', paydayDay: 11, monthlyIncome: 1800000),
+  );
+
+  final transactions = TransactionRepositoryImpl(TransactionLocalDataSourceImpl(db));
+  final categories = {
+    for (final c in await transactions.getCategories(CategoryKind.expense)) c.id: c,
+  };
+
+  Future<void> spend(
+    String categoryId,
+    String title,
+    int millimes,
+    DateTime date, {
+    String? emoji,
+  }) {
+    return transactions.add(
+      title: title,
+      category: categories[categoryId]!,
+      amount: -millimes,
+      date: date,
+      emoji: emoji,
+    );
+  }
+
+  // Earlier this pay month: 521,250 DT
+  await spend('marche', 'Monoprix', 120000, DateTime(2025, 10, 12, 18));
+  await spend('cafe', 'Café Mestiri', 2500, DateTime(2025, 10, 13, 9));
+  await spend('transport', 'Taxi', 8000, DateTime(2025, 10, 14, 8));
+  await spend('steg', 'Facture STEG', 45000, DateTime(2025, 10, 16, 11));
+  await spend('recharge', 'Ooredoo', 20000, DateTime(2025, 10, 17, 13));
+  await spend('marche', 'Marché Central', 71250, DateTime(2025, 10, 19, 10));
+  await spend('transport', 'Louage', 24000, DateTime(2025, 10, 20, 7), emoji: '🚐');
+  await spend('pharmacie', 'Pharmacie', 8000, DateTime(2025, 10, 21, 19));
+  await spend('cafe', 'Café Mestiri', 2500, DateTime(2025, 10, 22, 9));
+  await spend('marche', 'Carrefour', 160000, DateTime(2025, 10, 25, 17));
+  await spend('transport', 'Essence', 60000, DateTime(2025, 10, 26, 12));
+
+  // Today: 33,250 DT
+  await spend('cafe', 'Café Mestiri', 2500, DateTime(2025, 10, 30, 9, 24));
+  await spend(
+    'transport',
+    'Louage Tunis → Sousse',
+    12000,
+    DateTime(2025, 10, 30, 12, 10),
+    emoji: '🚐',
+  );
+  await spend('marche', 'Marché Central', 18750, DateTime(2025, 10, 30, 17, 45));
+}
+
+/// Pumps until [finder] shows up. Database streams resolve on real async
+/// work, so the fake test clock alone never gets there.
+Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 100; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump();
+    if (finder.evaluate().isNotEmpty) return;
+  }
+  throw TestFailure('Never found $finder');
+}
+
+/// Removes the app before the database closes, so no stream is left open.
+Future<void> closeAfterTest(WidgetTester tester, AppDatabase db) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.runAsync(db.close);
+}

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/category_chip.dart';
-import '../../domain/entities/category.dart';
-import '../utils/category_tone_colors.dart';
+import '../../../transactions/domain/entities/category.dart';
+import '../../../transactions/presentation/utils/category_tone_colors.dart';
 
 /// Row of category chips under the balance card, used as shortcuts to add
 /// an expense in that category.

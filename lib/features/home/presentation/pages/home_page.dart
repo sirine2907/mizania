@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/mizania_bottom_nav.dart';
 import '../../../../injection_container.dart';
+import '../../../transactions/domain/entities/transaction.dart';
 import '../../domain/entities/home_overview.dart';
 import '../bloc/home_bloc.dart';
 import '../widgets/balance_card.dart';
@@ -26,8 +27,30 @@ class HomePage extends StatelessWidget {
 
 /// The screen itself. Split from [HomePage] so tests can give it their
 /// own bloc.
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
   const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    // Coming back the next morning should show the new day
+    _lifecycle = AppLifecycleListener(
+      onResume: () => context.read<HomeBloc>().add(const HomeStarted()),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,9 +127,27 @@ class _HomeContent extends StatelessWidget {
         TodaySection(
           total: overview.todayTotal,
           transactions: overview.todayTransactions,
+          onDelete: (transaction) => _delete(context, transaction),
         ),
       ],
     );
+  }
+
+  void _delete(BuildContext context, Transaction transaction) {
+    final bloc = context.read<HomeBloc>();
+    bloc.add(HomeTransactionDeleted(transaction));
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Deleted ${transaction.title}'),
+          action: SnackBarAction(
+            label: 'Undo',
+            onPressed: () => bloc.add(HomeTransactionRestored(transaction)),
+          ),
+        ),
+      );
   }
 }
 
