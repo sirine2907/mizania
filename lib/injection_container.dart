@@ -1,12 +1,14 @@
 import 'package:get_it/get_it.dart';
 
 import 'core/database/app_database.dart';
+import 'core/notifications/reminder_scheduler.dart';
 import 'features/home/domain/usecases/watch_home_overview.dart';
 import 'features/home/presentation/bloc/home_bloc.dart';
 import 'features/profile/data/datasources/profile_local_data_source.dart';
 import 'features/profile/data/repositories/profile_repository_impl.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
 import 'features/profile/domain/usecases/save_profile.dart';
+import 'features/profile/domain/usecases/sync_reminder.dart';
 import 'features/profile/domain/usecases/watch_profile.dart';
 import 'features/transactions/data/datasources/transaction_local_data_source.dart';
 import 'features/transactions/data/repositories/transaction_repository_impl.dart';
@@ -18,10 +20,16 @@ import 'features/transactions/presentation/quick_add/cubit/quick_add_cubit.dart'
 
 final sl = GetIt.instance;
 
-/// Tests pass their own in-memory [database].
-Future<void> initDependencies({AppDatabase? database}) async {
+/// Tests pass their own in-memory [database] and a fake [reminders].
+Future<void> initDependencies({
+  AppDatabase? database,
+  ReminderScheduler? reminders,
+}) async {
   // Core
   sl.registerLazySingleton<AppDatabase>(() => database ?? AppDatabase.open());
+  sl.registerLazySingleton<ReminderScheduler>(
+    () => reminders ?? LocalReminderScheduler(),
+  );
 
   // Profile
   sl.registerLazySingleton<ProfileLocalDataSource>(
@@ -30,6 +38,7 @@ Future<void> initDependencies({AppDatabase? database}) async {
   sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
   sl.registerLazySingleton(() => WatchProfile(sl()));
   sl.registerLazySingleton(() => SaveProfile(sl()));
+  sl.registerLazySingleton(() => SyncReminder(sl()));
 
   // Transactions
   sl.registerLazySingleton<TransactionLocalDataSource>(
