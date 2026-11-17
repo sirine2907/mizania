@@ -17,6 +17,11 @@ Future<void> loadScreenshotFonts() async {
   }
   await outfit.load();
 
+  // Material icons ship with the app (uses-material-design: true)
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await icons.load();
+
   final emojiFile = File('C:/Windows/Fonts/seguiemj.ttf');
   if (emojiFile.existsSync()) {
     final bytes = emojiFile.readAsBytesSync();

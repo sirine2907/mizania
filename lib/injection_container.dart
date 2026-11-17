@@ -14,6 +14,7 @@ import 'features/transactions/domain/repositories/transaction_repository.dart';
 import 'features/transactions/domain/usecases/add_transaction.dart';
 import 'features/transactions/domain/usecases/delete_transaction.dart';
 import 'features/transactions/domain/usecases/get_categories.dart';
+import 'features/transactions/presentation/quick_add/cubit/quick_add_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -41,6 +42,14 @@ Future<void> initDependencies({AppDatabase? database}) async {
   sl.registerLazySingleton(() => DeleteTransaction(sl()));
   sl.registerLazySingleton(() => RestoreTransaction(sl()));
   sl.registerLazySingleton(() => GetCategories(sl()));
+  // param1 = category picked from a Home chip
+  sl.registerFactoryParam<QuickAddCubit, String?, void>(
+    (categoryId, _) => QuickAddCubit(
+      getCategories: sl(),
+      addTransaction: sl(),
+      initialCategoryId: categoryId,
+    ),
+  );
 
   // Home
   sl.registerLazySingleton(

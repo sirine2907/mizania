@@ -5,7 +5,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/mizania_bottom_nav.dart';
 import '../../../../injection_container.dart';
+import '../../../../core/utils/money_format.dart';
 import '../../../transactions/domain/entities/transaction.dart';
+import '../../../transactions/presentation/quick_add/pages/quick_add_page.dart';
 import '../../domain/entities/home_overview.dart';
 import '../bloc/home_bloc.dart';
 import '../widgets/balance_card.dart';
@@ -61,7 +63,7 @@ class _HomeViewState extends State<HomeView> {
         onTabSelected: (tab) {
           if (tab != NavTab.home) _showComingSoon(context, 'This tab');
         },
-        onAddPressed: () => _showComingSoon(context, 'Quick add'),
+        onAddPressed: () => openQuickAdd(context),
       ),
       body: SafeArea(
         bottom: false,
@@ -96,6 +98,32 @@ class _HomeViewState extends State<HomeView> {
   }
 }
 
+/// Opens Quick add (with a category already picked when it comes from a
+/// chip) and offers an undo once something is saved.
+Future<void> openQuickAdd(BuildContext context, {String? categoryId}) async {
+  final bloc = context.read<HomeBloc>();
+  final messenger = ScaffoldMessenger.of(context);
+
+  final saved = await Navigator.of(
+    context,
+  ).push(QuickAddPage.route(categoryId: categoryId));
+  if (saved == null) return;
+
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          'Saved ${saved.title} · ${MoneyFormat.full(saved.amount)}',
+        ),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () => bloc.add(HomeTransactionDeleted(saved)),
+        ),
+      ),
+    );
+}
+
 class _HomeContent extends StatelessWidget {
   final HomeOverview overview;
 
@@ -115,13 +143,8 @@ class _HomeContent extends StatelessWidget {
         const SizedBox(height: 18),
         QuickCategories(
           categories: overview.quickCategories,
-          onSelected: (category) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(content: Text('Quick add for ${category.name} is coming soon')),
-              );
-          },
+          onSelected: (category) =>
+              openQuickAdd(context, categoryId: category.id),
         ),
         const SizedBox(height: 18),
         TodaySection(
