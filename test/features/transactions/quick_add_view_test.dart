@@ -80,7 +80,9 @@ void main() {
     await tester.tap(find.bySemanticsLabel('2'));
     await tester.pump();
     await tester.tap(find.text('Save expense'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('open'), findsOneWidget, reason: 'back on the first page');
@@ -94,7 +96,9 @@ void main() {
     await pumpQuickAdd(tester);
 
     await tester.tap(find.text('Income'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('New income'), findsOneWidget);

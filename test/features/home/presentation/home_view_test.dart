@@ -56,7 +56,9 @@ void main() {
     await closeAfterTest(tester, db);
   });
 
-  testWidgets('swiping a row deletes it and undo brings it back', (tester) async {
+  testWidgets('swiping a row deletes it and undo brings it back', (
+    tester,
+  ) async {
     await pumpHome(tester);
 
     await tester.drag(find.text('Marché Central'), const Offset(-500, 0));

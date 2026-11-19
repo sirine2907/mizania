@@ -16,7 +16,12 @@ class MockRestoreTransaction extends Mock implements RestoreTransaction {}
 
 void main() {
   final today = DateTime(2025, 10, 30, 18);
-  const cafe = Category(id: 'cafe', name: 'Café', emoji: '☕', tone: CategoryTone.coral);
+  const cafe = Category(
+    id: 'cafe',
+    name: 'Café',
+    emoji: '☕',
+    tone: CategoryTone.coral,
+  );
   final coffee = Transaction(
     id: 7,
     title: 'Café Mestiri',
@@ -69,7 +74,9 @@ void main() {
   blocTest<HomeBloc, HomeState>(
     'loads the overview for the clock date',
     setUp: () {
-      when(() => watchHomeOverview(any())).thenAnswer((_) => Stream.value(overview));
+      when(
+        () => watchHomeOverview(any()),
+      ).thenAnswer((_) => Stream.value(overview));
     },
     build: buildBloc,
     act: (bloc) => bloc.add(const HomeStarted()),
@@ -80,8 +87,9 @@ void main() {
   blocTest<HomeBloc, HomeState>(
     'shows an error when the stream fails',
     setUp: () {
-      when(() => watchHomeOverview(any()))
-          .thenAnswer((_) => Stream.error(Exception('disk full')));
+      when(
+        () => watchHomeOverview(any()),
+      ).thenAnswer((_) => Stream.error(Exception('disk full')));
     },
     build: buildBloc,
     act: (bloc) => bloc.add(const HomeStarted()),

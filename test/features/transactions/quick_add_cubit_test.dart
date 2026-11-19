@@ -56,21 +56,27 @@ void main() {
     await cubit.close();
   });
 
-  test('switching to income shows income categories and saves positive', () async {
-    final cubit = buildQuickAddCubit(db, now);
-    await cubit.load();
+  test(
+    'switching to income shows income categories and saves positive',
+    () async {
+      final cubit = buildQuickAddCubit(db, now);
+      await cubit.load();
 
-    await cubit.kindChanged(CategoryKind.income);
-    expect(cubit.state.categories.every((c) => c.kind == CategoryKind.income), isTrue);
+      await cubit.kindChanged(CategoryKind.income);
+      expect(
+        cubit.state.categories.every((c) => c.kind == CategoryKind.income),
+        isTrue,
+      );
 
-    cubit
-      ..digitPressed(5)
-      ..digitPressed(0);
-    await cubit.save();
+      cubit
+        ..digitPressed(5)
+        ..digitPressed(0);
+      await cubit.save();
 
-    expect(cubit.state.saved!.amount, 50000);
-    await cubit.close();
-  });
+      expect(cubit.state.saved!.amount, 50000);
+      await cubit.close();
+    },
+  );
 
   test('a past date keeps the current time of day', () async {
     final cubit = buildQuickAddCubit(db, now);

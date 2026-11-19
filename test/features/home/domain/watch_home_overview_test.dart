@@ -18,7 +18,9 @@ void main() {
 
   setUp(() {
     db = createTestDatabase();
-    transactions = TransactionRepositoryImpl(TransactionLocalDataSourceImpl(db));
+    transactions = TransactionRepositoryImpl(
+      TransactionLocalDataSourceImpl(db),
+    );
     watchHomeOverview = WatchHomeOverview(
       profiles: ProfileRepositoryImpl(ProfileLocalDataSourceImpl(db)),
       transactions: transactions,
@@ -39,19 +41,27 @@ void main() {
     expect(overview.daysUntilPayday, 12);
     expect(overview.dailyBudget, 103790);
     expect(overview.todayTotal, -33250);
-    expect(
-      overview.todayTransactions.map((t) => t.title),
-      ['Café Mestiri', 'Louage Tunis → Sousse', 'Marché Central'],
-    );
+    expect(overview.todayTransactions.map((t) => t.title), [
+      'Café Mestiri',
+      'Louage Tunis → Sousse',
+      'Marché Central',
+    ]);
   });
 
-  test('quick chips are the 3 most used categories, in their usual order', () async {
-    await seedFigmaHome(db);
+  test(
+    'quick chips are the 3 most used categories, in their usual order',
+    () async {
+      await seedFigmaHome(db);
 
-    final overview = await watchHomeOverview(figmaToday).first;
+      final overview = await watchHomeOverview(figmaToday).first;
 
-    expect(overview.quickCategories.map((c) => c.name), ['Café', 'Transport', 'Marché']);
-  });
+      expect(overview.quickCategories.map((c) => c.name), [
+        'Café',
+        'Transport',
+        'Marché',
+      ]);
+    },
+  );
 
   test('a fresh app without a profile still gives an overview', () async {
     final overview = await watchHomeOverview(figmaToday).first;

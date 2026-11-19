@@ -102,13 +102,20 @@ void main() {
 
   test('the stream updates when a transaction is added', () async {
     final cafe = await expenseCategory('cafe');
-    final stream = repository.watchBetween(DateTime(2025, 10, 1), DateTime(2025, 11, 1));
+    final stream = repository.watchBetween(
+      DateTime(2025, 10, 1),
+      DateTime(2025, 11, 1),
+    );
 
     final counts = stream.map((list) => list.length);
     final expectation = expectLater(counts, emitsInOrder([0, 1]));
 
     await Future<void>.delayed(Duration.zero);
-    await addTransaction(category: cafe, amount: 2500, date: DateTime(2025, 10, 30));
+    await addTransaction(
+      category: cafe,
+      amount: 2500,
+      date: DateTime(2025, 10, 30),
+    );
 
     await expectation;
   });

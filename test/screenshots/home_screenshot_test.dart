@@ -34,7 +34,10 @@ void main() {
     await pumpUntilFound(tester, find.text('Café Mestiri'));
     await waitForSvgs(tester);
 
-    await expectLater(find.byType(HomeView), matchesGoldenFile('goldens/home.png'));
+    await expectLater(
+      find.byType(HomeView),
+      matchesGoldenFile('goldens/home.png'),
+    );
 
     await closeAfterTest(tester, db);
   });

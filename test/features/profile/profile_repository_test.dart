@@ -52,6 +52,9 @@ void main() {
     expect((await repository.watchProfile().first)!.name, 'Yasmine');
 
     expect(() => save(yasmine.copyWith(paydayDay: 32)), throwsArgumentError);
-    expect(() => save(yasmine.copyWith(monthlyIncome: -1)), throwsArgumentError);
+    expect(
+      () => save(yasmine.copyWith(monthlyIncome: -1)),
+      throwsArgumentError,
+    );
   });
 }

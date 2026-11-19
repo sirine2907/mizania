@@ -39,7 +39,11 @@ void main() {
   });
 
   group('SyncReminder', () {
-    const profile = UserProfile(name: 'Yasmine', paydayDay: 27, monthlyIncome: 1800000);
+    const profile = UserProfile(
+      name: 'Yasmine',
+      paydayDay: 27,
+      monthlyIncome: 1800000,
+    );
 
     test('schedules at the chosen time when the reminder is on', () async {
       final scheduler = FakeReminderScheduler();

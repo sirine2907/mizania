@@ -20,9 +20,12 @@ Future<void> seedFigmaHome(AppDatabase db) async {
     const UserProfile(name: 'Yasmine', paydayDay: 11, monthlyIncome: 1800000),
   );
 
-  final transactions = TransactionRepositoryImpl(TransactionLocalDataSourceImpl(db));
+  final transactions = TransactionRepositoryImpl(
+    TransactionLocalDataSourceImpl(db),
+  );
   final categories = {
-    for (final c in await transactions.getCategories(CategoryKind.expense)) c.id: c,
+    for (final c in await transactions.getCategories(CategoryKind.expense))
+      c.id: c,
   };
 
   Future<void> spend(
@@ -48,7 +51,13 @@ Future<void> seedFigmaHome(AppDatabase db) async {
   await spend('steg', 'Facture STEG', 45000, DateTime(2025, 10, 16, 11));
   await spend('recharge', 'Ooredoo', 20000, DateTime(2025, 10, 17, 13));
   await spend('marche', 'Marché Central', 71250, DateTime(2025, 10, 19, 10));
-  await spend('transport', 'Louage', 24000, DateTime(2025, 10, 20, 7), emoji: '🚐');
+  await spend(
+    'transport',
+    'Louage',
+    24000,
+    DateTime(2025, 10, 20, 7),
+    emoji: '🚐',
+  );
   await spend('pharmacie', 'Pharmacie', 8000, DateTime(2025, 10, 21, 19));
   await spend('cafe', 'Café Mestiri', 2500, DateTime(2025, 10, 22, 9));
   await spend('marche', 'Carrefour', 160000, DateTime(2025, 10, 25, 17));
@@ -63,14 +72,21 @@ Future<void> seedFigmaHome(AppDatabase db) async {
     DateTime(2025, 10, 30, 12, 10),
     emoji: '🚐',
   );
-  await spend('marche', 'Marché Central', 18750, DateTime(2025, 10, 30, 17, 45));
+  await spend(
+    'marche',
+    'Marché Central',
+    18750,
+    DateTime(2025, 10, 30, 17, 45),
+  );
 }
 
 /// Pumps until [finder] shows up. Database streams resolve on real async
 /// work, so the fake test clock alone never gets there.
 Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
   for (var i = 0; i < 100; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
     await tester.pump();
     if (finder.evaluate().isNotEmpty) return;
   }

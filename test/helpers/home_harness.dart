@@ -9,7 +9,9 @@ import 'package:mizania/features/transactions/domain/usecases/delete_transaction
 
 /// A real HomeBloc on top of [db], with a fixed "now".
 HomeBloc buildHomeBloc(AppDatabase db, DateTime now) {
-  final transactions = TransactionRepositoryImpl(TransactionLocalDataSourceImpl(db));
+  final transactions = TransactionRepositoryImpl(
+    TransactionLocalDataSourceImpl(db),
+  );
   return HomeBloc(
     watchHomeOverview: WatchHomeOverview(
       profiles: ProfileRepositoryImpl(ProfileLocalDataSourceImpl(db)),

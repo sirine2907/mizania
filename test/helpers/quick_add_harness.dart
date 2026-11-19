@@ -11,7 +11,9 @@ QuickAddCubit buildQuickAddCubit(
   DateTime now, {
   String? categoryId,
 }) {
-  final transactions = TransactionRepositoryImpl(TransactionLocalDataSourceImpl(db));
+  final transactions = TransactionRepositoryImpl(
+    TransactionLocalDataSourceImpl(db),
+  );
   return QuickAddCubit(
     getCategories: GetCategories(transactions),
     addTransaction: AddTransaction(transactions),

@@ -49,6 +49,8 @@ void useFigmaPhoneSize(WidgetTester tester) {
 
 /// SVG icons are decoded off the fake test clock, give them a moment.
 Future<void> waitForSvgs(WidgetTester tester) async {
-  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 300)),
+  );
   await tester.pump();
 }
