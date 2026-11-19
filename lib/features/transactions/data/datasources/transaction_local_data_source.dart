@@ -28,20 +28,21 @@ class TransactionLocalDataSourceImpl implements TransactionLocalDataSource {
 
   @override
   Stream<List<domain.Transaction>> watchBetween(DateTime from, DateTime to) {
-    final query = db.select(db.transactions).join([
-      innerJoin(
-        db.categories,
-        db.categories.id.equalsExp(db.transactions.categoryId),
-      ),
-    ])
-      ..where(
-        db.transactions.date.isBiggerOrEqualValue(from) &
-            db.transactions.date.isSmallerThanValue(to),
-      )
-      ..orderBy([
-        OrderingTerm.asc(db.transactions.date),
-        OrderingTerm.asc(db.transactions.id),
-      ]);
+    final query =
+        db.select(db.transactions).join([
+            innerJoin(
+              db.categories,
+              db.categories.id.equalsExp(db.transactions.categoryId),
+            ),
+          ])
+          ..where(
+            db.transactions.date.isBiggerOrEqualValue(from) &
+                db.transactions.date.isSmallerThanValue(to),
+          )
+          ..orderBy([
+            OrderingTerm.asc(db.transactions.date),
+            OrderingTerm.asc(db.transactions.id),
+          ]);
 
     return query.watch().map((rows) {
       return rows.map((row) {
@@ -71,7 +72,9 @@ class TransactionLocalDataSourceImpl implements TransactionLocalDataSource {
     required DateTime date,
     String? emoji,
   }) {
-    return db.into(db.transactions).insert(
+    return db
+        .into(db.transactions)
+        .insert(
           TransactionsCompanion.insert(
             id: id == null ? const Value.absent() : Value(id),
             title: title,

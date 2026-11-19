@@ -28,7 +28,8 @@ class QuickAddState extends Equatable {
   });
 
   bool get canSave {
-    final ready = status == QuickAddStatus.editing || status == QuickAddStatus.failure;
+    final ready =
+        status == QuickAddStatus.editing || status == QuickAddStatus.failure;
     return ready && category != null && !amount.isEmpty;
   }
 
@@ -55,5 +56,14 @@ class QuickAddState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, kind, categories, category, amount, note, date, saved];
+  List<Object?> get props => [
+    status,
+    kind,
+    categories,
+    category,
+    amount,
+    note,
+    date,
+    saved,
+  ];
 }

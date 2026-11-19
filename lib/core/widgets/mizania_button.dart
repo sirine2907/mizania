@@ -31,8 +31,9 @@ class MizaniaButton extends StatelessWidget {
       ButtonVariant.secondary => AppColors.surface2,
       ButtonVariant.coral => AppColors.coral,
     };
-    final foreground =
-        variant == ButtonVariant.secondary ? AppColors.violet : AppColors.surface;
+    final foreground = variant == ButtonVariant.secondary
+        ? AppColors.violet
+        : AppColors.surface;
     final enabled = onPressed != null && !isLoading;
 
     return Semantics(

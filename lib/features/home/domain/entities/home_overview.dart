@@ -83,25 +83,29 @@ class HomeOverview extends Equatable {
       userName: userName,
       today: today,
       monthlyIncome: monthlyIncome,
-      extraIncome: removed.isExpense ? extraIncome : extraIncome - removed.amount,
-      spentThisMonth:
-          removed.isExpense ? spentThisMonth + removed.amount : spentThisMonth,
+      extraIncome: removed.isExpense
+          ? extraIncome
+          : extraIncome - removed.amount,
+      spentThisMonth: removed.isExpense
+          ? spentThisMonth + removed.amount
+          : spentThisMonth,
       nextPayday: nextPayday,
       quickCategories: quickCategories,
-      todayTransactions:
-          todayTransactions.where((t) => t.id != removed.id).toList(),
+      todayTransactions: todayTransactions
+          .where((t) => t.id != removed.id)
+          .toList(),
     );
   }
 
   @override
   List<Object?> get props => [
-        userName,
-        today,
-        monthlyIncome,
-        extraIncome,
-        spentThisMonth,
-        nextPayday,
-        quickCategories,
-        todayTransactions,
-      ];
+    userName,
+    today,
+    monthlyIncome,
+    extraIncome,
+    spentThisMonth,
+    nextPayday,
+    quickCategories,
+    todayTransactions,
+  ];
 }

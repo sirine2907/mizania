@@ -58,7 +58,8 @@ class AmountInput extends Equatable {
   bool get isEmpty => value == 0;
 
   /// Big part of the display: "18", "1 245".
-  String get dinarsLabel => MoneyFormat.dinars((int.tryParse(dinars) ?? 0) * 1000);
+  String get dinarsLabel =>
+      MoneyFormat.dinars((int.tryParse(dinars) ?? 0) * 1000);
 
   /// Millimes digits typed so far ("75" for 18,75).
   String get typedMillimes => millimes ?? '';

@@ -42,10 +42,10 @@ class UserProfile extends Equatable {
 
   @override
   List<Object?> get props => [
-        name,
-        paydayDay,
-        monthlyIncome,
-        reminderEnabled,
-        reminderMinutes,
-      ];
+    name,
+    paydayDay,
+    monthlyIncome,
+    reminderEnabled,
+    reminderMinutes,
+  ];
 }

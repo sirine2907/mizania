@@ -6,5 +6,6 @@ class GetCategories {
 
   GetCategories(this.repository);
 
-  Future<List<Category>> call(CategoryKind kind) => repository.getCategories(kind);
+  Future<List<Category>> call(CategoryKind kind) =>
+      repository.getCategories(kind);
 }

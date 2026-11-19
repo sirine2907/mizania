@@ -17,7 +17,8 @@ class AmountDisplay extends StatelessWidget {
     final dinarsColor = amount.isEmpty ? light : white;
 
     return Semantics(
-      label: 'Amount ${amount.dinarsLabel},${amount.typedMillimes}${amount.missingMillimes} dinars',
+      label:
+          'Amount ${amount.dinarsLabel},${amount.typedMillimes}${amount.missingMillimes} dinars',
       excludeSemantics: true,
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -29,7 +30,10 @@ class AmountDisplay extends StatelessWidget {
             Text(
               amount.dinarsLabel,
               // Amount/XL at 64px, like the Figma frame
-              style: AppTextStyles.amountXl.copyWith(fontSize: 64, color: dinarsColor),
+              style: AppTextStyles.amountXl.copyWith(
+                fontSize: 64,
+                color: dinarsColor,
+              ),
             ),
             const SizedBox(width: 2),
             Text.rich(
@@ -38,10 +42,15 @@ class AmountDisplay extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: ',',
-                    style: TextStyle(color: amount.millimes == null ? light : white),
+                    style: TextStyle(
+                      color: amount.millimes == null ? light : white,
+                    ),
                   ),
                   TextSpan(text: amount.typedMillimes),
-                  TextSpan(text: amount.missingMillimes, style: TextStyle(color: light)),
+                  TextSpan(
+                    text: amount.missingMillimes,
+                    style: TextStyle(color: light),
+                  ),
                 ],
               ),
             ),

@@ -25,7 +25,9 @@ class ProfileLocalDataSourceImpl implements ProfileLocalDataSource {
 
   @override
   Future<void> saveProfile(UserProfile profile) async {
-    await db.into(db.profiles).insertOnConflictUpdate(
+    await db
+        .into(db.profiles)
+        .insertOnConflictUpdate(
           ProfilesCompanion.insert(
             id: const Value(1),
             name: profile.name,

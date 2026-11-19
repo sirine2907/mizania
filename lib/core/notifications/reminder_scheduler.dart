@@ -19,7 +19,8 @@ abstract class ReminderScheduler {
 }
 
 class LocalReminderScheduler implements ReminderScheduler {
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
 
   static const int _notificationId = 1;
   bool _ready = false;
@@ -51,13 +52,17 @@ class LocalReminderScheduler implements ReminderScheduler {
     await init();
 
     if (defaultTargetPlatform == TargetPlatform.android) {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       return await android?.requestNotificationsPermission() ?? false;
     }
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      final ios = _plugin.resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>();
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
       return await ios?.requestPermissions(alert: true, sound: true) ?? false;
     }
     return false;
@@ -69,7 +74,10 @@ class LocalReminderScheduler implements ReminderScheduler {
 
     await _plugin.zonedSchedule(
       id: _notificationId,
-      scheduledDate: nextReminder(tz.TZDateTime.now(tz.local), minutesAfterMidnight),
+      scheduledDate: nextReminder(
+        tz.TZDateTime.now(tz.local),
+        minutesAfterMidnight,
+      ),
       title: 'Anything spent today?',
       body: 'Log it in Mizania, it takes 5 seconds.',
       notificationDetails: const NotificationDetails(
@@ -95,7 +103,10 @@ class LocalReminderScheduler implements ReminderScheduler {
   /// The next time the clock shows [minutesAfterMidnight]: later today, or
   /// tomorrow if that time has already passed.
   @visibleForTesting
-  static tz.TZDateTime nextReminder(tz.TZDateTime now, int minutesAfterMidnight) {
+  static tz.TZDateTime nextReminder(
+    tz.TZDateTime now,
+    int minutesAfterMidnight,
+  ) {
     var next = tz.TZDateTime(
       now.location,
       now.year,

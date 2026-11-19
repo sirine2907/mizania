@@ -127,7 +127,9 @@ class _StatTile extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles.captionMedium.copyWith(color: AppColors.surface),
+            style: AppTextStyles.captionMedium.copyWith(
+              color: AppColors.surface,
+            ),
           ),
           const SizedBox(height: 2),
           Text(

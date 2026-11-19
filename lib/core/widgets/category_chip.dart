@@ -55,11 +55,16 @@ class CategoryChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               // 16px emoji, a bit bigger than the label
-              Text(emoji, style: AppTextStyles.bodyMedium.copyWith(fontSize: 16)),
+              Text(
+                emoji,
+                style: AppTextStyles.bodyMedium.copyWith(fontSize: 16),
+              ),
               const SizedBox(width: 6),
               Text(
                 label,
-                style: AppTextStyles.labelSemiBold.copyWith(color: AppColors.ink),
+                style: AppTextStyles.labelSemiBold.copyWith(
+                  color: AppColors.ink,
+                ),
               ),
             ],
           ),

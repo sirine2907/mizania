@@ -35,9 +35,9 @@ class WatchHomeOverview {
       return transactions
           .watchBetween(period.start, period.nextPayday)
           .asyncMap((list) async {
-        final categories = await categoriesFuture;
-        return _build(user, period, list, categories, now);
-      });
+            final categories = await categoriesFuture;
+            return _build(user, period, list, categories, now);
+          });
     });
   }
 

@@ -35,7 +35,10 @@ class TodaySection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Today', style: AppTextStyles.h2.copyWith(color: AppColors.ink)),
+            Text(
+              'Today',
+              style: AppTextStyles.h2.copyWith(color: AppColors.ink),
+            ),
             Text(
               MoneyFormat.full(total),
               style: AppTextStyles.labelSemiBold.copyWith(color: totalColor),
@@ -54,7 +57,9 @@ class TodaySection extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   child: Text(
                     'Nothing spent yet today. Nice!',
-                    style: AppTextStyles.bodyRegular.copyWith(color: AppColors.muted),
+                    style: AppTextStyles.bodyRegular.copyWith(
+                      color: AppColors.muted,
+                    ),
                   ),
                 )
               : Column(
@@ -69,7 +74,8 @@ class TodaySection extends StatelessWidget {
                           emoji: transaction.displayEmoji,
                           tint: transaction.category.tone.tint,
                           title: transaction.title,
-                          subtitle: '${transaction.category.name} · '
+                          subtitle:
+                              '${transaction.category.name} · '
                               '${DateFormat('HH:mm').format(transaction.date)}',
                           amount: MoneyFormat.full(transaction.amount),
                         ),

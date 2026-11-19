@@ -23,8 +23,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     required this.deleteTransaction,
     required this.restoreTransaction,
     DateTime Function()? clock,
-  })  : clock = clock ?? DateTime.now,
-        super(const HomeInitial()) {
+  }) : clock = clock ?? DateTime.now,
+       super(const HomeInitial()) {
     // restartable: starting again drops the old subscription (old "today")
     on<HomeStarted>(_onStarted, transformer: restartable());
     on<HomeTransactionDeleted>(_onDeleted);
@@ -37,7 +37,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     await emit.forEach<HomeOverview>(
       watchHomeOverview(clock()),
       onData: (overview) => HomeLoaded(overview),
-      onError: (_, _) => const HomeError("Couldn't load your month. Try again."),
+      onError: (_, _) =>
+          const HomeError("Couldn't load your month. Try again."),
     );
   }
 

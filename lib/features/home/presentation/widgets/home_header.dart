@@ -33,7 +33,9 @@ class HomeHeader extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 DateFormat('EEEE, d MMMM').format(today),
-                style: AppTextStyles.captionMedium.copyWith(color: AppColors.muted),
+                style: AppTextStyles.captionMedium.copyWith(
+                  color: AppColors.muted,
+                ),
               ),
             ],
           ),

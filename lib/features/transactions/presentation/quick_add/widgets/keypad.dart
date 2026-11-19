@@ -22,7 +22,8 @@ class Keypad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget digit(int value) => _Key(label: '$value', onTap: () => onDigit(value));
+    Widget digit(int value) =>
+        _Key(label: '$value', onTap: () => onDigit(value));
 
     return Column(
       children: [
@@ -96,7 +97,10 @@ class _Key extends StatelessWidget {
             child: Center(
               child: icon != null
                   ? Icon(icon, size: 22, color: AppColors.ink)
-                  : Text(label, style: AppTextStyles.h2.copyWith(color: AppColors.ink)),
+                  : Text(
+                      label,
+                      style: AppTextStyles.h2.copyWith(color: AppColors.ink),
+                    ),
             ),
           ),
         ),

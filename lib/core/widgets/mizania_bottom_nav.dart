@@ -98,7 +98,10 @@ class _NavItem extends StatelessWidget {
               colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
             ),
             const SizedBox(height: 4),
-            Text(label, style: AppTextStyles.captionMedium.copyWith(color: color)),
+            Text(
+              label,
+              style: AppTextStyles.captionMedium.copyWith(color: color),
+            ),
           ],
         ),
       ),
@@ -139,7 +142,11 @@ class _AddButton extends StatelessWidget {
           child: InkWell(
             onTap: onPressed,
             child: Center(
-              child: SvgPicture.asset('assets/icons/plus.svg', width: 26, height: 26),
+              child: SvgPicture.asset(
+                'assets/icons/plus.svg',
+                width: 26,
+                height: 26,
+              ),
             ),
           ),
         ),

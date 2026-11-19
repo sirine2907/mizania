@@ -10,7 +10,9 @@ class SyncReminder {
 
   Future<void> call(UserProfile profile) {
     if (profile.reminderEnabled) {
-      return scheduler.scheduleDaily(minutesAfterMidnight: profile.reminderMinutes);
+      return scheduler.scheduleDaily(
+        minutesAfterMidnight: profile.reminderMinutes,
+      );
     }
     return scheduler.cancel();
   }

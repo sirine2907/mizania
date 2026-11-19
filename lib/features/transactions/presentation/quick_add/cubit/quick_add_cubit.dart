@@ -22,10 +22,11 @@ class QuickAddCubit extends Cubit<QuickAddState> {
     required this.addTransaction,
     this.initialCategoryId,
     DateTime Function()? clock,
-  })  : clock = clock ?? DateTime.now,
-        super(QuickAddState(date: (clock ?? DateTime.now)()));
+  }) : clock = clock ?? DateTime.now,
+       super(QuickAddState(date: (clock ?? DateTime.now)()));
 
-  Future<void> load() => _loadCategories(CategoryKind.expense, initialCategoryId);
+  Future<void> load() =>
+      _loadCategories(CategoryKind.expense, initialCategoryId);
 
   Future<void> kindChanged(CategoryKind kind) async {
     if (kind == state.kind) return;
@@ -49,9 +50,11 @@ class QuickAddCubit extends Cubit<QuickAddState> {
   /// Keeps the time of day so entries of the same day stay in order.
   void dateChanged(DateTime day) {
     final now = clock();
-    emit(state.copyWith(
-      date: DateTime(day.year, day.month, day.day, now.hour, now.minute),
-    ));
+    emit(
+      state.copyWith(
+        date: DateTime(day.year, day.month, day.day, now.hour, now.minute),
+      ),
+    );
   }
 
   Future<void> save() async {
@@ -80,20 +83,23 @@ class QuickAddCubit extends Cubit<QuickAddState> {
     }
     selected ??= categories.isEmpty ? null : categories.first;
 
-    emit(QuickAddState(
-      status: QuickAddStatus.editing,
-      kind: kind,
-      categories: categories,
-      category: selected,
-      amount: state.amount,
-      note: state.note,
-      date: state.date,
-    ));
+    emit(
+      QuickAddState(
+        status: QuickAddStatus.editing,
+        kind: kind,
+        categories: categories,
+        category: selected,
+        amount: state.amount,
+        note: state.note,
+        date: state.date,
+      ),
+    );
   }
 
   void _setAmount(AmountInput amount) {
-    final status =
-        state.status == QuickAddStatus.failure ? QuickAddStatus.editing : state.status;
+    final status = state.status == QuickAddStatus.failure
+        ? QuickAddStatus.editing
+        : state.status;
     emit(state.copyWith(amount: amount, status: status));
   }
 }

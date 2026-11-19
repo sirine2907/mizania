@@ -116,12 +116,18 @@ class _Header extends StatelessWidget {
                 child: InkResponse(
                   onTap: () => Navigator.of(context).pop(),
                   radius: 24,
-                  child: Text('✕', style: AppTextStyles.h2.copyWith(color: white)),
+                  child: Text(
+                    '✕',
+                    style: AppTextStyles.h2.copyWith(color: white),
+                  ),
                 ),
               ),
               Text(
                 isExpense ? 'New expense' : 'New income',
-                style: AppTextStyles.labelSemiBold.copyWith(fontSize: 16, color: white),
+                style: AppTextStyles.labelSemiBold.copyWith(
+                  fontSize: 16,
+                  color: white,
+                ),
               ),
               const SizedBox(width: 18),
             ],
@@ -146,10 +152,15 @@ class _NoteAndDate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles.captionMedium.copyWith(color: AppColors.surface);
+    final style = AppTextStyles.captionMedium.copyWith(
+      color: AppColors.surface,
+    );
     final hasNote = state.note.trim().isNotEmpty;
     // The cubit clock, so a test with a fixed date still says "Today"
-    final dateLabel = _dateLabel(state.date, context.read<QuickAddCubit>().clock());
+    final dateLabel = _dateLabel(
+      state.date,
+      context.read<QuickAddCubit>().clock(),
+    );
 
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -167,7 +178,9 @@ class _NoteAndDate extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: hasNote
                     ? style
-                    : style.copyWith(color: AppColors.surface.withValues(alpha: 0.7)),
+                    : style.copyWith(
+                        color: AppColors.surface.withValues(alpha: 0.7),
+                      ),
               ),
             ),
           ),
@@ -232,8 +245,9 @@ class _NoteSheet extends StatefulWidget {
 }
 
 class _NoteSheetState extends State<_NoteSheet> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initial);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
 
   @override
   void dispose() {
@@ -313,7 +327,9 @@ class _Sheet extends StatelessWidget {
           children: [
             Text(
               'Category',
-              style: AppTextStyles.labelSemiBold.copyWith(color: AppColors.muted),
+              style: AppTextStyles.labelSemiBold.copyWith(
+                color: AppColors.muted,
+              ),
             ),
             const SizedBox(height: 16),
             Wrap(

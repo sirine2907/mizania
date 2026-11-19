@@ -51,7 +51,9 @@ class TransactionRow extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.bodyMedium.copyWith(color: AppColors.ink),
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.ink,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
