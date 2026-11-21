@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mizania/core/widgets/mizania_bottom_nav.dart';
 import 'package:mizania/features/home/presentation/bloc/home_bloc.dart';
 import 'package:mizania/features/home/presentation/pages/home_page.dart';
 
@@ -28,14 +29,17 @@ void main() {
       MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: screenshotTheme(),
-        home: BlocProvider(create: (_) => bloc, child: const HomeView()),
+        home: withBottomNav(
+          BlocProvider(create: (_) => bloc, child: const HomeView()),
+          NavTab.home,
+        ),
       ),
     );
     await pumpUntilFound(tester, find.text('Café Mestiri'));
     await waitForSvgs(tester);
 
     await expectLater(
-      find.byType(HomeView),
+      find.byType(MaterialApp),
       matchesGoldenFile('goldens/home.png'),
     );
 

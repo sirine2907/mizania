@@ -98,3 +98,34 @@ Future<void> closeAfterTest(WidgetTester tester, AppDatabase db) async {
   await tester.pumpWidget(const SizedBox());
   await tester.runAsync(db.close);
 }
+
+/// The data behind the Figma Me frame: Yasmine B., paid on the 27th with
+/// the daily reminder on, and 4 finished pay months with money left.
+Future<void> seedFigmaSettings(AppDatabase db) async {
+  final profiles = ProfileRepositoryImpl(ProfileLocalDataSourceImpl(db));
+  await profiles.saveProfile(
+    const UserProfile(
+      name: 'Yasmine B.',
+      paydayDay: 27,
+      monthlyIncome: 1800000,
+      reminderEnabled: true,
+    ),
+  );
+
+  final transactions = TransactionRepositoryImpl(
+    TransactionLocalDataSourceImpl(db),
+  );
+  final marche = (await transactions.getCategories(
+    CategoryKind.expense,
+  )).firstWhere((c) => c.id == 'marche');
+
+  // One month per pay month, from Jun 27 → Jul 27 to Sep 27 → Oct 27
+  for (final month in [7, 8, 9, 10]) {
+    await transactions.add(
+      title: 'Marché Central',
+      category: marche,
+      amount: -1200000,
+      date: DateTime(2025, month, 10),
+    );
+  }
+}

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizania/core/theme/app_theme.dart';
+import 'package:mizania/core/widgets/mizania_bottom_nav.dart';
 
 const _emojiFamily = 'ScreenshotEmoji';
 
@@ -53,4 +54,18 @@ Future<void> waitForSvgs(WidgetTester tester) async {
     () => Future<void>.delayed(const Duration(milliseconds: 300)),
   );
   await tester.pump();
+}
+
+/// Puts a tab inside a Scaffold with the bottom nav, like the Figma frames.
+/// The real app does the same in ShellPage.
+Widget withBottomNav(Widget tab, NavTab current) {
+  return Scaffold(
+    extendBody: true,
+    bottomNavigationBar: MizaniaBottomNav(
+      currentTab: current,
+      onTabSelected: (_) {},
+      onAddPressed: () {},
+    ),
+    body: tab,
+  );
 }

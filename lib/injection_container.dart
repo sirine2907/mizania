@@ -12,6 +12,8 @@ import 'features/profile/domain/usecases/save_profile.dart';
 import 'features/profile/domain/usecases/sync_reminder.dart';
 import 'features/profile/domain/usecases/watch_profile.dart';
 import 'features/profile/presentation/cubit/session_cubit.dart';
+import 'features/settings/domain/usecases/get_saving_streak.dart';
+import 'features/settings/presentation/cubit/settings_cubit.dart';
 import 'features/transactions/data/datasources/transaction_local_data_source.dart';
 import 'features/transactions/data/repositories/transaction_repository_impl.dart';
 import 'features/transactions/domain/repositories/transaction_repository.dart';
@@ -78,6 +80,17 @@ Future<void> initDependencies({
       watchHomeOverview: sl(),
       deleteTransaction: sl(),
       restoreTransaction: sl(),
+    ),
+  );
+  // Settings (the Me tab)
+  sl.registerLazySingleton(() => GetSavingStreak(sl()));
+  sl.registerFactory(
+    () => SettingsCubit(
+      watchProfile: sl(),
+      saveProfile: sl(),
+      syncReminder: sl(),
+      reminders: sl(),
+      getSavingStreak: sl(),
     ),
   );
 }

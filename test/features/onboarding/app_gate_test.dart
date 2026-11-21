@@ -76,4 +76,23 @@ void main() {
     expect(find.text('Skip'), findsNothing);
     await closeAfterTest(tester, db);
   });
+
+  testWidgets('the bottom nav switches tabs and back goes Home', (
+    tester,
+  ) async {
+    await tester.runAsync(() => seedFigmaHome(db));
+    await pumpApp(tester);
+    await pumpUntilFound(tester, find.text('Asslema, Yasmine 👋'));
+
+    await tester.tap(find.text('Me'));
+    await pumpUntilFound(tester, find.text('PREFERENCES'));
+    expect(find.text('Asslema, Yasmine 👋'), findsNothing);
+
+    // Android back button
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Asslema, Yasmine 👋'), findsOneWidget);
+
+    await closeAfterTest(tester, db);
+  });
 }

@@ -3,11 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/widgets/mizania_bottom_nav.dart';
 import '../../../../injection_container.dart';
-import '../../../../core/utils/money_format.dart';
 import '../../../transactions/domain/entities/transaction.dart';
-import '../../../transactions/presentation/quick_add/pages/quick_add_page.dart';
+import '../../../transactions/presentation/quick_add/open_quick_add.dart';
 import '../../domain/entities/home_overview.dart';
 import '../bloc/home_bloc.dart';
 import '../widgets/balance_card.dart';
@@ -57,14 +55,6 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
-      bottomNavigationBar: MizaniaBottomNav(
-        currentTab: NavTab.home,
-        onTabSelected: (tab) {
-          if (tab != NavTab.home) _showComingSoon(context, 'This tab');
-        },
-        onAddPressed: () => openQuickAdd(context),
-      ),
       body: SafeArea(
         bottom: false,
         child: BlocBuilder<HomeBloc, HomeState>(
@@ -90,38 +80,6 @@ class _HomeViewState extends State<HomeView> {
       ),
     );
   }
-
-  void _showComingSoon(BuildContext context, String what) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('$what is coming soon')));
-  }
-}
-
-/// Opens Quick add (with a category already picked when it comes from a
-/// chip) and offers an undo once something is saved.
-Future<void> openQuickAdd(BuildContext context, {String? categoryId}) async {
-  final bloc = context.read<HomeBloc>();
-  final messenger = ScaffoldMessenger.of(context);
-
-  final saved = await Navigator.of(
-    context,
-  ).push(QuickAddPage.route(categoryId: categoryId));
-  if (saved == null) return;
-
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(
-          'Saved ${saved.title} · ${MoneyFormat.full(saved.amount)}',
-        ),
-        action: SnackBarAction(
-          label: 'Undo',
-          onPressed: () => bloc.add(HomeTransactionDeleted(saved)),
-        ),
-      ),
-    );
 }
 
 class _HomeContent extends StatelessWidget {

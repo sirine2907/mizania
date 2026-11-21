@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/presentation/pages/home_page.dart';
 import 'features/onboarding/presentation/pages/onboarding_page.dart';
 import 'features/profile/presentation/cubit/session_cubit.dart';
+import 'features/shell/presentation/pages/shell_page.dart';
 import 'injection_container.dart';
 
 class MizaniaApp extends StatelessWidget {
@@ -25,7 +25,7 @@ class MizaniaApp extends StatelessWidget {
   }
 }
 
-/// Onboarding on the first launch, Home after that. Switches by itself
+/// Onboarding on the first launch, the tabs after that. Switches by itself
 /// when onboarding saves the profile.
 class AppGate extends StatelessWidget {
   const AppGate({super.key});
@@ -45,7 +45,7 @@ class AppGate extends StatelessWidget {
         SessionNeedsOnboarding() => const OnboardingPage(
           key: ValueKey('onboarding'),
         ),
-        SessionReady() => const HomePage(key: ValueKey('home')),
+        SessionReady() => const ShellPage(key: ValueKey('shell')),
       },
     );
   }
