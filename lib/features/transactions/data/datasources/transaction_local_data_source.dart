@@ -18,6 +18,8 @@ abstract class TransactionLocalDataSource {
     String? emoji,
   });
 
+  Future<void> update(domain.Transaction transaction);
+
   Future<void> delete(int id);
 }
 
@@ -84,6 +86,21 @@ class TransactionLocalDataSourceImpl implements TransactionLocalDataSource {
             emoji: Value(emoji),
           ),
         );
+  }
+
+  @override
+  Future<void> update(domain.Transaction transaction) async {
+    await (db.update(
+      db.transactions,
+    )..where((t) => t.id.equals(transaction.id))).write(
+      TransactionsCompanion(
+        title: Value(transaction.title),
+        categoryId: Value(transaction.category.id),
+        amount: Value(transaction.amount),
+        date: Value(transaction.date),
+        emoji: Value(transaction.emoji),
+      ),
+    );
   }
 
   @override

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizania/core/database/app_database.dart';
 import 'package:mizania/core/theme/app_theme.dart';
-import 'package:mizania/features/transactions/domain/entities/transaction.dart';
 import 'package:mizania/features/transactions/presentation/quick_add/pages/quick_add_page.dart';
 
 import '../../helpers/figma_seed.dart';
@@ -12,7 +11,7 @@ import '../../helpers/test_database.dart';
 
 void main() {
   late AppDatabase db;
-  Transaction? popped;
+  QuickAddResult? popped;
 
   Future<void> pumpQuickAdd(WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -30,7 +29,7 @@ void main() {
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () async {
-              popped = await Navigator.of(context).push<Transaction>(
+              popped = await Navigator.of(context).push<QuickAddResult>(
                 MaterialPageRoute(
                   builder: (_) => BlocProvider.value(
                     value: cubit,
@@ -86,8 +85,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('open'), findsOneWidget, reason: 'back on the first page');
-    expect(popped!.amount, -42000);
-    expect(popped!.category.name, 'Marché');
+    expect(popped!.transaction.amount, -42000);
+    expect(popped!.transaction.category.name, 'Marché');
 
     await closeAfterTest(tester, db);
   });

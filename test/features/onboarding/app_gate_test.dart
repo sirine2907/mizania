@@ -4,6 +4,9 @@ import 'package:mizania/app.dart';
 import 'package:mizania/core/database/app_database.dart';
 import 'package:mizania/features/profile/data/datasources/profile_local_data_source.dart';
 import 'package:mizania/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:mizania/features/transactions/data/datasources/transaction_local_data_source.dart';
+import 'package:mizania/features/transactions/data/repositories/transaction_repository_impl.dart';
+import 'package:mizania/features/transactions/domain/entities/category.dart';
 import 'package:mizania/injection_container.dart';
 
 import '../../helpers/fake_reminder_scheduler.dart';
@@ -92,6 +95,50 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Asslema, Yasmine 👋'), findsOneWidget);
+
+    await closeAfterTest(tester, db);
+  });
+
+  testWidgets('tapping a row edits it, and the month list shows it all', (
+    tester,
+  ) async {
+    // The whole app runs on the real clock, so log something right now
+    await tester.runAsync(() async {
+      await seedFigmaHome(db);
+      final transactions = TransactionRepositoryImpl(
+        TransactionLocalDataSourceImpl(db),
+      );
+      final cafe = (await transactions.getCategories(
+        CategoryKind.expense,
+      )).first;
+      await transactions.add(
+        title: 'Café Mestiri',
+        category: cafe,
+        amount: -2500,
+        date: DateTime.now(),
+      );
+    });
+    await pumpApp(tester);
+    await pumpUntilFound(tester, find.text('Café Mestiri'));
+
+    await tester.tap(find.text('Café Mestiri'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit expense'), findsOneWidget);
+
+    await tester.tap(find.text('Save changes'));
+    await pumpUntilFound(tester, find.text('Saved Café Mestiri'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('All of this month  ›'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('All of this month  ›'));
+    await pumpUntilFound(tester, find.text('This month'));
+    await tester.pumpAndSettle();
+    expect(find.text('Café Mestiri'), findsOneWidget);
+    expect(find.text('Today'), findsOneWidget);
 
     await closeAfterTest(tester, db);
   });

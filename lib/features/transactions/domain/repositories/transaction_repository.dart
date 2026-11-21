@@ -18,6 +18,9 @@ abstract class TransactionRepository {
     String? emoji,
   });
 
+  /// Saves new values for an existing transaction (same id).
+  Future<void> update(Transaction transaction);
+
   Future<void> delete(int id);
 
   /// Puts back a deleted transaction with the same id (used by undo).

@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizania/core/database/app_database.dart';
+import 'package:mizania/features/transactions/data/datasources/transaction_local_data_source.dart';
+import 'package:mizania/features/transactions/data/repositories/transaction_repository_impl.dart';
 import 'package:mizania/features/transactions/domain/entities/category.dart';
+import 'package:mizania/features/transactions/domain/entities/transaction.dart';
 import 'package:mizania/features/transactions/presentation/quick_add/cubit/quick_add_cubit.dart';
 
 import '../../helpers/quick_add_harness.dart';
@@ -86,5 +89,74 @@ void main() {
 
     expect(cubit.state.date, DateTime(2025, 10, 29, 17, 45));
     await cubit.close();
+  });
+
+  group('editing', () {
+    Future<Transaction> savedLouage() async {
+      final repository = TransactionRepositoryImpl(
+        TransactionLocalDataSourceImpl(db),
+      );
+      final transport = (await repository.getCategories(
+        CategoryKind.expense,
+      )).firstWhere((c) => c.id == 'transport');
+      return repository.add(
+        title: 'Louage Tunis → Sousse',
+        category: transport,
+        amount: -12000,
+        date: DateTime(2025, 10, 30, 12, 10),
+      );
+    }
+
+    test('opens filled with the transaction', () async {
+      final louage = await savedLouage();
+      final cubit = buildQuickAddCubit(db, now, editing: louage);
+      await cubit.load();
+
+      expect(cubit.isEditing, isTrue);
+      expect(cubit.state.category!.id, 'transport');
+      expect(cubit.state.amount.value, 12000);
+      expect(cubit.state.note, 'Louage Tunis → Sousse');
+      expect(cubit.state.date, DateTime(2025, 10, 30, 12, 10));
+      expect(cubit.state.canSave, isTrue);
+      await cubit.close();
+    });
+
+    test('saving updates it instead of adding a new one', () async {
+      final louage = await savedLouage();
+      final cubit = buildQuickAddCubit(db, now, editing: louage);
+      await cubit.load();
+
+      // "12" -> "" -> "15"
+      cubit
+        ..backspacePressed()
+        ..backspacePressed()
+        ..digitPressed(1)
+        ..digitPressed(5);
+      await cubit.save();
+
+      expect(cubit.state.status, QuickAddStatus.saved);
+      final all = await TransactionRepositoryImpl(
+        TransactionLocalDataSourceImpl(db),
+      ).watchBetween(DateTime(2025, 10, 1), DateTime(2025, 11, 1)).first;
+      expect(all, hasLength(1));
+      expect(all.single.id, louage.id);
+      expect(all.single.amount, -15000);
+      await cubit.close();
+    });
+
+    test('delete removes it', () async {
+      final louage = await savedLouage();
+      final cubit = buildQuickAddCubit(db, now, editing: louage);
+      await cubit.load();
+
+      await cubit.delete();
+
+      expect(cubit.state.status, QuickAddStatus.deleted);
+      final all = await TransactionRepositoryImpl(
+        TransactionLocalDataSourceImpl(db),
+      ).watchBetween(DateTime(2025, 10, 1), DateTime(2025, 11, 1)).first;
+      expect(all, isEmpty);
+      await cubit.close();
+    });
   });
 }

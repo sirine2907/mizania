@@ -51,4 +51,15 @@ void main() {
     expect(type(',5').value, 500);
     expect(type(',5').dinarsLabel, '0');
   });
+
+  test('starts from a saved amount when editing', () {
+    final input = AmountInput.fromMillimes(-18750);
+    expect(input.dinarsLabel, '18');
+    expect(input.typedMillimes, '750');
+    expect(input.value, 18750);
+
+    expect(AmountInput.fromMillimes(12000).typedMillimes, '');
+    expect(AmountInput.fromMillimes(12000).value, 12000);
+    expect(AmountInput.fromMillimes(500).value, 500);
+  });
 }

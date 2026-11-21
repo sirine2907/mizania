@@ -44,6 +44,11 @@ class TransactionRepositoryImpl implements TransactionRepository {
   }
 
   @override
+  Future<void> update(Transaction transaction) {
+    return localDataSource.update(transaction);
+  }
+
+  @override
   Future<void> delete(int id) => localDataSource.delete(id);
 
   @override

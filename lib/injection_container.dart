@@ -19,7 +19,11 @@ import 'features/transactions/data/repositories/transaction_repository_impl.dart
 import 'features/transactions/domain/repositories/transaction_repository.dart';
 import 'features/transactions/domain/usecases/add_transaction.dart';
 import 'features/transactions/domain/usecases/delete_transaction.dart';
+import 'features/transactions/domain/entities/transaction.dart';
 import 'features/transactions/domain/usecases/get_categories.dart';
+import 'features/transactions/domain/usecases/update_transaction.dart';
+import 'features/transactions/domain/usecases/watch_transactions.dart';
+import 'features/transactions/presentation/history/history_cubit.dart';
 import 'features/transactions/presentation/quick_add/cubit/quick_add_cubit.dart';
 
 final sl = GetIt.instance;
@@ -61,13 +65,26 @@ Future<void> initDependencies({
   sl.registerLazySingleton(() => AddTransaction(sl()));
   sl.registerLazySingleton(() => DeleteTransaction(sl()));
   sl.registerLazySingleton(() => RestoreTransaction(sl()));
+  sl.registerLazySingleton(() => UpdateTransaction(sl()));
+  sl.registerLazySingleton(() => WatchTransactions(sl()));
+  sl.registerFactory(
+    () => HistoryCubit(
+      watchProfile: sl(),
+      watchTransactions: sl(),
+      deleteTransaction: sl(),
+      restoreTransaction: sl(),
+    ),
+  );
   sl.registerLazySingleton(() => GetCategories(sl()));
-  // param1 = category picked from a Home chip
-  sl.registerFactoryParam<QuickAddCubit, String?, void>(
-    (categoryId, _) => QuickAddCubit(
+  // param1 = category picked from a Home chip, param2 = transaction to edit
+  sl.registerFactoryParam<QuickAddCubit, String?, Transaction?>(
+    (categoryId, editing) => QuickAddCubit(
       getCategories: sl(),
       addTransaction: sl(),
+      updateTransaction: sl(),
+      deleteTransaction: sl(),
       initialCategoryId: categoryId,
+      editing: editing,
     ),
   );
 

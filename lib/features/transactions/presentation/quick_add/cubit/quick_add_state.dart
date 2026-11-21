@@ -1,6 +1,6 @@
 part of 'quick_add_cubit.dart';
 
-enum QuickAddStatus { loading, editing, saving, saved, failure }
+enum QuickAddStatus { loading, editing, saving, saved, deleted, failure }
 
 class QuickAddState extends Equatable {
   final QuickAddStatus status;

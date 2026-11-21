@@ -20,23 +20,41 @@ import '../widgets/kind_toggle.dart';
 /// frame, not one of the Figma variables.
 const _gradientEnd = Color(0xFF8F5BFF);
 
+/// What Quick add closed with: the saved transaction, or the one that was
+/// deleted while editing.
+class QuickAddResult {
+  final Transaction transaction;
+  final bool deleted;
+
+  const QuickAddResult.saved(this.transaction) : deleted = false;
+
+  const QuickAddResult.deleted(this.transaction) : deleted = true;
+}
+
 class QuickAddPage extends StatelessWidget {
   final String? initialCategoryId;
+  final Transaction? editing;
 
-  const QuickAddPage({super.key, this.initialCategoryId});
+  const QuickAddPage({super.key, this.initialCategoryId, this.editing});
 
-  /// Opens Quick add. Pops with the saved [Transaction], or null if closed.
-  static Route<Transaction> route({String? categoryId}) {
-    return MaterialPageRoute<Transaction>(
+  /// Opens Quick add, empty or filled with [editing]. Pops with a
+  /// [QuickAddResult], or null if closed.
+  static Route<QuickAddResult> route({
+    String? categoryId,
+    Transaction? editing,
+  }) {
+    return MaterialPageRoute<QuickAddResult>(
       fullscreenDialog: true,
-      builder: (_) => QuickAddPage(initialCategoryId: categoryId),
+      builder: (_) =>
+          QuickAddPage(initialCategoryId: categoryId, editing: editing),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<QuickAddCubit>(param1: initialCategoryId)..load(),
+      create: (_) =>
+          sl<QuickAddCubit>(param1: initialCategoryId, param2: editing)..load(),
       child: const QuickAddView(),
     );
   }
@@ -52,8 +70,13 @@ class QuickAddView extends StatelessWidget {
       child: BlocConsumer<QuickAddCubit, QuickAddState>(
         listenWhen: (before, now) => before.status != now.status,
         listener: (context, state) {
-          if (state.status == QuickAddStatus.saved) {
-            Navigator.of(context).pop(state.saved);
+          final saved = state.saved;
+          if (state.status == QuickAddStatus.saved && saved != null) {
+            Navigator.of(context).pop(QuickAddResult.saved(saved));
+          }
+          final editing = context.read<QuickAddCubit>().editing;
+          if (state.status == QuickAddStatus.deleted && editing != null) {
+            Navigator.of(context).pop(QuickAddResult.deleted(editing));
           }
           if (state.status == QuickAddStatus.failure) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -123,13 +146,26 @@ class _Header extends StatelessWidget {
                 ),
               ),
               Text(
-                isExpense ? 'New expense' : 'New income',
+                _title(cubit.isEditing, isExpense),
                 style: AppTextStyles.labelSemiBold.copyWith(
                   fontSize: 16,
                   color: white,
                 ),
               ),
-              const SizedBox(width: 18),
+              if (cubit.isEditing)
+                Semantics(
+                  button: true,
+                  child: InkResponse(
+                    onTap: () => _confirmDelete(context),
+                    radius: 28,
+                    child: Text(
+                      'Delete',
+                      style: AppTextStyles.labelSemiBold.copyWith(color: white),
+                    ),
+                  ),
+                )
+              else
+                const SizedBox(width: 18),
             ],
           ),
           const SizedBox(height: 18),
@@ -142,6 +178,32 @@ class _Header extends StatelessWidget {
       ),
     );
   }
+}
+
+String _title(bool editing, bool isExpense) {
+  if (editing) return isExpense ? 'Edit expense' : 'Edit income';
+  return isExpense ? 'New expense' : 'New income';
+}
+
+Future<void> _confirmDelete(BuildContext context) async {
+  final cubit = context.read<QuickAddCubit>();
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Delete this one?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('Keep it'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('Delete'),
+        ),
+      ],
+    ),
+  );
+  if (yes == true) await cubit.delete();
 }
 
 /// "Marché Central · Today". Both parts can be tapped to change them.
@@ -357,7 +419,9 @@ class _Sheet extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             MizaniaButton(
-              label: isExpense ? 'Save expense' : 'Save income',
+              label: cubit.isEditing
+                  ? 'Save changes'
+                  : (isExpense ? 'Save expense' : 'Save income'),
               variant: isExpense ? ButtonVariant.coral : ButtonVariant.primary,
               isLoading: state.status == QuickAddStatus.saving,
               onPressed: state.canSave ? cubit.save : null,

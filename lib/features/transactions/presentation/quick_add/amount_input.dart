@@ -13,6 +13,17 @@ class AmountInput extends Equatable {
 
   const AmountInput({this.dinars = '', this.millimes});
 
+  /// Starts from a saved amount when editing: -18750 -> "18" and "750".
+  factory AmountInput.fromMillimes(int millimes) {
+    final value = millimes.abs();
+    final whole = value ~/ 1000;
+    final rest = value % 1000;
+    return AmountInput(
+      dinars: whole == 0 ? '' : whole.toString(),
+      millimes: rest == 0 ? null : rest.toString().padLeft(3, '0'),
+    );
+  }
+
   /// Up to 9 999 999 DT, more than enough for a daily expense.
   static const int maxDinarDigits = 7;
 

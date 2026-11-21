@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../injection_container.dart';
 import '../../../transactions/domain/entities/transaction.dart';
+import '../../../transactions/presentation/history/history_page.dart';
 import '../../../transactions/presentation/quick_add/open_quick_add.dart';
 import '../../domain/entities/home_overview.dart';
 import '../bloc/home_bloc.dart';
@@ -109,6 +110,8 @@ class _HomeContent extends StatelessWidget {
           total: overview.todayTotal,
           transactions: overview.todayTransactions,
           onDelete: (transaction) => _delete(context, transaction),
+          onEdit: (transaction) => openEditTransaction(context, transaction),
+          onSeeAll: () => Navigator.of(context).push(HistoryPage.route()),
         ),
       ],
     );

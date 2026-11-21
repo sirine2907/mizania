@@ -15,16 +15,11 @@ class GetSavingStreak {
   static const int maxMonths = 24;
 
   Future<int> call(UserProfile profile, DateTime now) async {
-    var periodStart = PayCalendar.periodFor(now, profile.paydayDay).start;
+    var period = PayCalendar.periodFor(now, profile.paydayDay);
     var streak = 0;
 
     for (var i = 0; i < maxMonths; i++) {
-      final dayBefore = DateTime(
-        periodStart.year,
-        periodStart.month,
-        periodStart.day - 1,
-      );
-      final period = PayCalendar.periodFor(dayBefore, profile.paydayDay);
+      period = PayCalendar.previous(period, profile.paydayDay);
       final list = await transactions
           .watchBetween(period.start, period.nextPayday)
           .first;
@@ -42,7 +37,6 @@ class GetSavingStreak {
       if (spent >= profile.monthlyIncome + extraIncome) break;
 
       streak++;
-      periodStart = period.start;
     }
 
     return streak;

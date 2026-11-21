@@ -4,6 +4,7 @@ import 'package:mizania/features/transactions/data/datasources/transaction_local
 import 'package:mizania/features/transactions/data/repositories/transaction_repository_impl.dart';
 import 'package:mizania/features/transactions/domain/entities/category.dart';
 import 'package:mizania/features/transactions/domain/usecases/add_transaction.dart';
+import 'package:mizania/features/transactions/domain/usecases/update_transaction.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -118,5 +119,36 @@ void main() {
     );
 
     await expectation;
+  });
+
+  test('updating keeps the id and saves the new values', () async {
+    final marche = await expenseCategory('marche');
+    final cafe = await expenseCategory('cafe');
+    final original = await repository.add(
+      title: 'Louage',
+      category: marche,
+      amount: -12000,
+      date: DateTime(2025, 10, 30, 12),
+      emoji: '🚐',
+    );
+
+    final updated = await UpdateTransaction(repository)(
+      original: original,
+      category: cafe,
+      amount: 3500,
+      date: DateTime(2025, 10, 29, 12),
+    );
+
+    final saved = await repository
+        .watchBetween(DateTime(2025, 10, 1), DateTime(2025, 11, 1))
+        .first;
+    expect(saved, hasLength(1));
+    expect(saved.single.id, original.id);
+    expect(saved.single.amount, -3500);
+    expect(saved.single.category.id, 'cafe');
+    // No own title anymore, and the 🚐 belonged to the old category
+    expect(saved.single.title, 'Café');
+    expect(saved.single.emoji, isNull);
+    expect(updated, saved.single);
   });
 }

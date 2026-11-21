@@ -40,4 +40,11 @@ class PayCalendar {
       nextPayday: paydayIn(now.year, now.month + 1, paydayDay),
     );
   }
+
+  /// The pay month just before [period].
+  static PayPeriod previous(PayPeriod period, int paydayDay) {
+    final start = period.start;
+    final dayBefore = DateTime(start.year, start.month, start.day - 1);
+    return periodFor(dayBefore, paydayDay);
+  }
 }
