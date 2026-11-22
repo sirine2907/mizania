@@ -20,6 +20,8 @@ import 'features/profile/domain/usecases/watch_profile.dart';
 import 'features/profile/presentation/cubit/session_cubit.dart';
 import 'features/settings/domain/usecases/get_saving_streak.dart';
 import 'features/settings/presentation/cubit/settings_cubit.dart';
+import 'features/stats/domain/usecases/watch_stats.dart';
+import 'features/stats/presentation/bloc/stats_bloc.dart';
 import 'features/transactions/data/datasources/transaction_local_data_source.dart';
 import 'features/transactions/data/repositories/transaction_repository_impl.dart';
 import 'features/transactions/domain/repositories/transaction_repository.dart';
@@ -118,6 +120,12 @@ Future<void> initDependencies({
   sl.registerFactory(
     () => BudgetsBloc(watchBudgets: sl(), setBudget: sl(), removeBudget: sl()),
   );
+
+  // Stats
+  sl.registerLazySingleton(
+    () => WatchStats(profiles: sl(), transactions: sl()),
+  );
+  sl.registerFactory(() => StatsBloc(watchStats: sl()));
 
   // Settings (the Me tab)
   sl.registerLazySingleton(() => GetSavingStreak(sl()));

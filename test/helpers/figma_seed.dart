@@ -185,3 +185,43 @@ Future<void> seedFigmaBudgets(AppDatabase db) async {
     date: DateTime(2025, 10, 20),
   );
 }
+
+/// The data behind the Figma Stats frame: paid on the 1st so pay months are
+/// calendar months, 554,500 DT spent in October (8% less than September)
+/// split like the donut.
+Future<void> seedFigmaStats(AppDatabase db) async {
+  final profiles = ProfileRepositoryImpl(ProfileLocalDataSourceImpl(db));
+  await profiles.saveProfile(
+    const UserProfile(name: 'Yasmine', paydayDay: 1, monthlyIncome: 1800000),
+  );
+
+  final transactions = TransactionRepositoryImpl(
+    TransactionLocalDataSourceImpl(db),
+  );
+  final categories = {
+    for (final c in await transactions.getCategories(CategoryKind.expense))
+      c.id: c,
+  };
+
+  Future<void> spend(String categoryId, int millimes, DateTime date) {
+    return transactions.add(
+      title: categories[categoryId]!.name,
+      category: categories[categoryId]!,
+      amount: -millimes,
+      date: date,
+    );
+  }
+
+  // April is only there to compare May with
+  final monthly = {4: 500000, 5: 571000, 6: 723000, 7: 924000, 8: 832000};
+  for (final entry in monthly.entries) {
+    await spend('marche', entry.value, DateTime(2025, entry.key, 10));
+  }
+  await spend('marche', 603000, DateTime(2025, 9, 10));
+
+  await spend('marche', 210700, DateTime(2025, 10, 4));
+  await spend('cafe', 133100, DateTime(2025, 10, 8));
+  await spend('transport', 88700, DateTime(2025, 10, 12));
+  await spend('recharge', 77600, DateTime(2025, 10, 15));
+  await spend('steg', 44400, DateTime(2025, 10, 20));
+}

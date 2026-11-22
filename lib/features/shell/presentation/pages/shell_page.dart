@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/mizania_bottom_nav.dart';
 import '../../../budgets/presentation/pages/budgets_page.dart';
 import '../../../home/presentation/pages/home_page.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
+import '../../../stats/presentation/pages/stats_page.dart';
 import '../../../transactions/presentation/quick_add/open_quick_add.dart';
 
 /// The app after onboarding: the four tabs with the bottom nav. Tabs stay
@@ -39,27 +38,11 @@ class _ShellPageState extends State<ShellPage> {
           index: _tab.index,
           children: const [
             HomePage(),
-            _ComingSoon(title: 'Stats'),
+            StatsPage(),
             BudgetsPage(),
             SettingsPage(),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ComingSoon extends StatelessWidget {
-  final String title;
-
-  const _ComingSoon({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        '$title is coming soon',
-        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.muted),
       ),
     );
   }
