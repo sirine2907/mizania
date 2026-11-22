@@ -1451,6 +1451,599 @@ class BudgetsCompanion extends UpdateCompanion<BudgetRecord> {
   }
 }
 
+class $SavingsPotsTable extends SavingsPots
+    with TableInfo<$SavingsPotsTable, PotRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SavingsPotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _emojiMeta = const VerificationMeta('emoji');
+  @override
+  late final GeneratedColumn<String> emoji = GeneratedColumn<String>(
+    'emoji',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _toneMeta = const VerificationMeta('tone');
+  @override
+  late final GeneratedColumn<String> tone = GeneratedColumn<String>(
+    'tone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<int> target = GeneratedColumn<int>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _savedMeta = const VerificationMeta('saved');
+  @override
+  late final GeneratedColumn<int> saved = GeneratedColumn<int>(
+    'saved',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>(
+    'date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _daysMeta = const VerificationMeta('days');
+  @override
+  late final GeneratedColumn<int> days = GeneratedColumn<int>(
+    'days',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reachedAtMeta = const VerificationMeta(
+    'reachedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> reachedAt = GeneratedColumn<DateTime>(
+    'reached_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    name,
+    emoji,
+    tone,
+    target,
+    saved,
+    date,
+    days,
+    reachedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'savings_pots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PotRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('emoji')) {
+      context.handle(
+        _emojiMeta,
+        emoji.isAcceptableOrUnknown(data['emoji']!, _emojiMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_emojiMeta);
+    }
+    if (data.containsKey('tone')) {
+      context.handle(
+        _toneMeta,
+        tone.isAcceptableOrUnknown(data['tone']!, _toneMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_toneMeta);
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    if (data.containsKey('saved')) {
+      context.handle(
+        _savedMeta,
+        saved.isAcceptableOrUnknown(data['saved']!, _savedMeta),
+      );
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    }
+    if (data.containsKey('days')) {
+      context.handle(
+        _daysMeta,
+        days.isAcceptableOrUnknown(data['days']!, _daysMeta),
+      );
+    }
+    if (data.containsKey('reached_at')) {
+      context.handle(
+        _reachedAtMeta,
+        reachedAt.isAcceptableOrUnknown(data['reached_at']!, _reachedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PotRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PotRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      emoji: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}emoji'],
+      )!,
+      tone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tone'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target'],
+      )!,
+      saved: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}saved'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}date'],
+      ),
+      days: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days'],
+      ),
+      reachedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}reached_at'],
+      ),
+    );
+  }
+
+  @override
+  $SavingsPotsTable createAlias(String alias) {
+    return $SavingsPotsTable(attachedDatabase, alias);
+  }
+}
+
+class PotRecord extends DataClass implements Insertable<PotRecord> {
+  final int id;
+
+  /// goal or seasonal
+  final String kind;
+  final String name;
+  final String emoji;
+
+  /// coral, sky, mint, yellow or violet
+  final String tone;
+
+  /// Millimes.
+  final int target;
+
+  /// Millimes.
+  final int saved;
+
+  /// Goal: the deadline. Seasonal: the day it starts.
+  final DateTime? date;
+
+  /// Seasonal only: how many days it lasts (30 for Ramadan).
+  final int? days;
+
+  /// Set the first time [saved] reaches [target].
+  final DateTime? reachedAt;
+  const PotRecord({
+    required this.id,
+    required this.kind,
+    required this.name,
+    required this.emoji,
+    required this.tone,
+    required this.target,
+    required this.saved,
+    this.date,
+    this.days,
+    this.reachedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['kind'] = Variable<String>(kind);
+    map['name'] = Variable<String>(name);
+    map['emoji'] = Variable<String>(emoji);
+    map['tone'] = Variable<String>(tone);
+    map['target'] = Variable<int>(target);
+    map['saved'] = Variable<int>(saved);
+    if (!nullToAbsent || date != null) {
+      map['date'] = Variable<DateTime>(date);
+    }
+    if (!nullToAbsent || days != null) {
+      map['days'] = Variable<int>(days);
+    }
+    if (!nullToAbsent || reachedAt != null) {
+      map['reached_at'] = Variable<DateTime>(reachedAt);
+    }
+    return map;
+  }
+
+  SavingsPotsCompanion toCompanion(bool nullToAbsent) {
+    return SavingsPotsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      name: Value(name),
+      emoji: Value(emoji),
+      tone: Value(tone),
+      target: Value(target),
+      saved: Value(saved),
+      date: date == null && nullToAbsent ? const Value.absent() : Value(date),
+      days: days == null && nullToAbsent ? const Value.absent() : Value(days),
+      reachedAt: reachedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reachedAt),
+    );
+  }
+
+  factory PotRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PotRecord(
+      id: serializer.fromJson<int>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      name: serializer.fromJson<String>(json['name']),
+      emoji: serializer.fromJson<String>(json['emoji']),
+      tone: serializer.fromJson<String>(json['tone']),
+      target: serializer.fromJson<int>(json['target']),
+      saved: serializer.fromJson<int>(json['saved']),
+      date: serializer.fromJson<DateTime?>(json['date']),
+      days: serializer.fromJson<int?>(json['days']),
+      reachedAt: serializer.fromJson<DateTime?>(json['reachedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kind': serializer.toJson<String>(kind),
+      'name': serializer.toJson<String>(name),
+      'emoji': serializer.toJson<String>(emoji),
+      'tone': serializer.toJson<String>(tone),
+      'target': serializer.toJson<int>(target),
+      'saved': serializer.toJson<int>(saved),
+      'date': serializer.toJson<DateTime?>(date),
+      'days': serializer.toJson<int?>(days),
+      'reachedAt': serializer.toJson<DateTime?>(reachedAt),
+    };
+  }
+
+  PotRecord copyWith({
+    int? id,
+    String? kind,
+    String? name,
+    String? emoji,
+    String? tone,
+    int? target,
+    int? saved,
+    Value<DateTime?> date = const Value.absent(),
+    Value<int?> days = const Value.absent(),
+    Value<DateTime?> reachedAt = const Value.absent(),
+  }) => PotRecord(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    name: name ?? this.name,
+    emoji: emoji ?? this.emoji,
+    tone: tone ?? this.tone,
+    target: target ?? this.target,
+    saved: saved ?? this.saved,
+    date: date.present ? date.value : this.date,
+    days: days.present ? days.value : this.days,
+    reachedAt: reachedAt.present ? reachedAt.value : this.reachedAt,
+  );
+  PotRecord copyWithCompanion(SavingsPotsCompanion data) {
+    return PotRecord(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      name: data.name.present ? data.name.value : this.name,
+      emoji: data.emoji.present ? data.emoji.value : this.emoji,
+      tone: data.tone.present ? data.tone.value : this.tone,
+      target: data.target.present ? data.target.value : this.target,
+      saved: data.saved.present ? data.saved.value : this.saved,
+      date: data.date.present ? data.date.value : this.date,
+      days: data.days.present ? data.days.value : this.days,
+      reachedAt: data.reachedAt.present ? data.reachedAt.value : this.reachedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PotRecord(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('emoji: $emoji, ')
+          ..write('tone: $tone, ')
+          ..write('target: $target, ')
+          ..write('saved: $saved, ')
+          ..write('date: $date, ')
+          ..write('days: $days, ')
+          ..write('reachedAt: $reachedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    name,
+    emoji,
+    tone,
+    target,
+    saved,
+    date,
+    days,
+    reachedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PotRecord &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.name == this.name &&
+          other.emoji == this.emoji &&
+          other.tone == this.tone &&
+          other.target == this.target &&
+          other.saved == this.saved &&
+          other.date == this.date &&
+          other.days == this.days &&
+          other.reachedAt == this.reachedAt);
+}
+
+class SavingsPotsCompanion extends UpdateCompanion<PotRecord> {
+  final Value<int> id;
+  final Value<String> kind;
+  final Value<String> name;
+  final Value<String> emoji;
+  final Value<String> tone;
+  final Value<int> target;
+  final Value<int> saved;
+  final Value<DateTime?> date;
+  final Value<int?> days;
+  final Value<DateTime?> reachedAt;
+  const SavingsPotsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.name = const Value.absent(),
+    this.emoji = const Value.absent(),
+    this.tone = const Value.absent(),
+    this.target = const Value.absent(),
+    this.saved = const Value.absent(),
+    this.date = const Value.absent(),
+    this.days = const Value.absent(),
+    this.reachedAt = const Value.absent(),
+  });
+  SavingsPotsCompanion.insert({
+    this.id = const Value.absent(),
+    required String kind,
+    required String name,
+    required String emoji,
+    required String tone,
+    required int target,
+    this.saved = const Value.absent(),
+    this.date = const Value.absent(),
+    this.days = const Value.absent(),
+    this.reachedAt = const Value.absent(),
+  }) : kind = Value(kind),
+       name = Value(name),
+       emoji = Value(emoji),
+       tone = Value(tone),
+       target = Value(target);
+  static Insertable<PotRecord> custom({
+    Expression<int>? id,
+    Expression<String>? kind,
+    Expression<String>? name,
+    Expression<String>? emoji,
+    Expression<String>? tone,
+    Expression<int>? target,
+    Expression<int>? saved,
+    Expression<DateTime>? date,
+    Expression<int>? days,
+    Expression<DateTime>? reachedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (emoji != null) 'emoji': emoji,
+      if (tone != null) 'tone': tone,
+      if (target != null) 'target': target,
+      if (saved != null) 'saved': saved,
+      if (date != null) 'date': date,
+      if (days != null) 'days': days,
+      if (reachedAt != null) 'reached_at': reachedAt,
+    });
+  }
+
+  SavingsPotsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? kind,
+    Value<String>? name,
+    Value<String>? emoji,
+    Value<String>? tone,
+    Value<int>? target,
+    Value<int>? saved,
+    Value<DateTime?>? date,
+    Value<int?>? days,
+    Value<DateTime?>? reachedAt,
+  }) {
+    return SavingsPotsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      name: name ?? this.name,
+      emoji: emoji ?? this.emoji,
+      tone: tone ?? this.tone,
+      target: target ?? this.target,
+      saved: saved ?? this.saved,
+      date: date ?? this.date,
+      days: days ?? this.days,
+      reachedAt: reachedAt ?? this.reachedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (emoji.present) {
+      map['emoji'] = Variable<String>(emoji.value);
+    }
+    if (tone.present) {
+      map['tone'] = Variable<String>(tone.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<int>(target.value);
+    }
+    if (saved.present) {
+      map['saved'] = Variable<int>(saved.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<DateTime>(date.value);
+    }
+    if (days.present) {
+      map['days'] = Variable<int>(days.value);
+    }
+    if (reachedAt.present) {
+      map['reached_at'] = Variable<DateTime>(reachedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavingsPotsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('emoji: $emoji, ')
+          ..write('tone: $tone, ')
+          ..write('target: $target, ')
+          ..write('saved: $saved, ')
+          ..write('date: $date, ')
+          ..write('days: $days, ')
+          ..write('reachedAt: $reachedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1458,6 +2051,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CategoriesTable categories = $CategoriesTable(this);
   late final $TransactionsTable transactions = $TransactionsTable(this);
   late final $BudgetsTable budgets = $BudgetsTable(this);
+  late final $SavingsPotsTable savingsPots = $SavingsPotsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1467,6 +2061,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     categories,
     transactions,
     budgets,
+    savingsPots,
   ];
 }
 
@@ -2704,6 +3299,292 @@ typedef $$BudgetsTableProcessedTableManager =
       BudgetRecord,
       PrefetchHooks Function({bool categoryId})
     >;
+typedef $$SavingsPotsTableCreateCompanionBuilder =
+    SavingsPotsCompanion Function({
+      Value<int> id,
+      required String kind,
+      required String name,
+      required String emoji,
+      required String tone,
+      required int target,
+      Value<int> saved,
+      Value<DateTime?> date,
+      Value<int?> days,
+      Value<DateTime?> reachedAt,
+    });
+typedef $$SavingsPotsTableUpdateCompanionBuilder =
+    SavingsPotsCompanion Function({
+      Value<int> id,
+      Value<String> kind,
+      Value<String> name,
+      Value<String> emoji,
+      Value<String> tone,
+      Value<int> target,
+      Value<int> saved,
+      Value<DateTime?> date,
+      Value<int?> days,
+      Value<DateTime?> reachedAt,
+    });
+
+class $$SavingsPotsTableFilterComposer
+    extends Composer<_$AppDatabase, $SavingsPotsTable> {
+  $$SavingsPotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get emoji => $composableBuilder(
+    column: $table.emoji,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tone => $composableBuilder(
+    column: $table.tone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get saved => $composableBuilder(
+    column: $table.saved,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get days => $composableBuilder(
+    column: $table.days,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get reachedAt => $composableBuilder(
+    column: $table.reachedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SavingsPotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SavingsPotsTable> {
+  $$SavingsPotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get emoji => $composableBuilder(
+    column: $table.emoji,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tone => $composableBuilder(
+    column: $table.tone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get saved => $composableBuilder(
+    column: $table.saved,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get days => $composableBuilder(
+    column: $table.days,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get reachedAt => $composableBuilder(
+    column: $table.reachedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SavingsPotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SavingsPotsTable> {
+  $$SavingsPotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get emoji =>
+      $composableBuilder(column: $table.emoji, builder: (column) => column);
+
+  GeneratedColumn<String> get tone =>
+      $composableBuilder(column: $table.tone, builder: (column) => column);
+
+  GeneratedColumn<int> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+
+  GeneratedColumn<int> get saved =>
+      $composableBuilder(column: $table.saved, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get days =>
+      $composableBuilder(column: $table.days, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get reachedAt =>
+      $composableBuilder(column: $table.reachedAt, builder: (column) => column);
+}
+
+class $$SavingsPotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SavingsPotsTable,
+          PotRecord,
+          $$SavingsPotsTableFilterComposer,
+          $$SavingsPotsTableOrderingComposer,
+          $$SavingsPotsTableAnnotationComposer,
+          $$SavingsPotsTableCreateCompanionBuilder,
+          $$SavingsPotsTableUpdateCompanionBuilder,
+          (
+            PotRecord,
+            BaseReferences<_$AppDatabase, $SavingsPotsTable, PotRecord>,
+          ),
+          PotRecord,
+          PrefetchHooks Function()
+        > {
+  $$SavingsPotsTableTableManager(_$AppDatabase db, $SavingsPotsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SavingsPotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SavingsPotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SavingsPotsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> emoji = const Value.absent(),
+                Value<String> tone = const Value.absent(),
+                Value<int> target = const Value.absent(),
+                Value<int> saved = const Value.absent(),
+                Value<DateTime?> date = const Value.absent(),
+                Value<int?> days = const Value.absent(),
+                Value<DateTime?> reachedAt = const Value.absent(),
+              }) => SavingsPotsCompanion(
+                id: id,
+                kind: kind,
+                name: name,
+                emoji: emoji,
+                tone: tone,
+                target: target,
+                saved: saved,
+                date: date,
+                days: days,
+                reachedAt: reachedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String kind,
+                required String name,
+                required String emoji,
+                required String tone,
+                required int target,
+                Value<int> saved = const Value.absent(),
+                Value<DateTime?> date = const Value.absent(),
+                Value<int?> days = const Value.absent(),
+                Value<DateTime?> reachedAt = const Value.absent(),
+              }) => SavingsPotsCompanion.insert(
+                id: id,
+                kind: kind,
+                name: name,
+                emoji: emoji,
+                tone: tone,
+                target: target,
+                saved: saved,
+                date: date,
+                days: days,
+                reachedAt: reachedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SavingsPotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SavingsPotsTable,
+      PotRecord,
+      $$SavingsPotsTableFilterComposer,
+      $$SavingsPotsTableOrderingComposer,
+      $$SavingsPotsTableAnnotationComposer,
+      $$SavingsPotsTableCreateCompanionBuilder,
+      $$SavingsPotsTableUpdateCompanionBuilder,
+      (PotRecord, BaseReferences<_$AppDatabase, $SavingsPotsTable, PotRecord>),
+      PotRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2716,4 +3597,6 @@ class $AppDatabaseManager {
       $$TransactionsTableTableManager(_db, _db.transactions);
   $$BudgetsTableTableManager get budgets =>
       $$BudgetsTableTableManager(_db, _db.budgets);
+  $$SavingsPotsTableTableManager get savingsPots =>
+      $$SavingsPotsTableTableManager(_db, _db.savingsPots);
 }

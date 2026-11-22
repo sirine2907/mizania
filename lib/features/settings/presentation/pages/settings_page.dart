@@ -8,6 +8,8 @@ import '../../../../core/widgets/mizania_switch.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/settings_list.dart';
 import '../../../../injection_container.dart';
+import '../../../savings/presentation/pages/goals_page.dart';
+import '../../../savings/presentation/pages/seasonal_page.dart';
 import '../cubit/settings_cubit.dart';
 import '../widgets/edit_sheets.dart';
 import '../widgets/profile_card.dart';
@@ -73,6 +75,25 @@ class _SettingsContent extends StatelessWidget {
             );
             if (name != null) await cubit.nameChanged(name);
           },
+        ),
+        const SizedBox(height: 12),
+        const SectionLabel('Planning'),
+        const SizedBox(height: 12),
+        SettingsGroup(
+          children: [
+            SettingsRow(
+              emoji: '🎯',
+              tint: AppColors.tintYellow,
+              label: 'Savings goals',
+              onTap: () => Navigator.of(context).push(GoalsPage.route()),
+            ),
+            SettingsRow(
+              emoji: '🌙',
+              tint: AppColors.tintViolet,
+              label: 'Seasonal budgets',
+              onTap: () => Navigator.of(context).push(SeasonalPage.route()),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         const SectionLabel('Preferences'),

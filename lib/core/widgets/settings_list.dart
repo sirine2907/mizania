@@ -106,6 +106,14 @@ class SettingsRow extends StatelessWidget {
               ),
             ],
             if (trailing != null) ...[const SizedBox(width: 12), trailing!],
+            // Rows that open a screen but show no value still get the arrow
+            if (valueText == null && trailing == null && onTap != null)
+              Text(
+                '›',
+                style: AppTextStyles.bodyRegular.copyWith(
+                  color: AppColors.muted,
+                ),
+              ),
           ],
         ),
       ),

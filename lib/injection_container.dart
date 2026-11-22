@@ -18,6 +18,12 @@ import 'features/profile/domain/usecases/save_profile.dart';
 import 'features/profile/domain/usecases/sync_reminder.dart';
 import 'features/profile/domain/usecases/watch_profile.dart';
 import 'features/profile/presentation/cubit/session_cubit.dart';
+import 'features/savings/data/datasources/savings_local_data_source.dart';
+import 'features/savings/data/repositories/savings_repository_impl.dart';
+import 'features/savings/domain/entities/savings_pot.dart';
+import 'features/savings/domain/repositories/savings_repository.dart';
+import 'features/savings/domain/usecases/savings_usecases.dart';
+import 'features/savings/presentation/cubit/pots_cubit.dart';
 import 'features/settings/domain/usecases/get_saving_streak.dart';
 import 'features/settings/presentation/cubit/settings_cubit.dart';
 import 'features/stats/domain/usecases/watch_stats.dart';
@@ -119,6 +125,28 @@ Future<void> initDependencies({
   sl.registerLazySingleton(() => RemoveBudget(sl()));
   sl.registerFactory(
     () => BudgetsBloc(watchBudgets: sl(), setBudget: sl(), removeBudget: sl()),
+  );
+
+  // Savings goals and seasonal budgets
+  sl.registerLazySingleton<SavingsLocalDataSource>(
+    () => SavingsLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<SavingsRepository>(
+    () => SavingsRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton(() => WatchPots(sl()));
+  sl.registerLazySingleton(() => SavePot(sl()));
+  sl.registerLazySingleton(() => MoveMoney(sl()));
+  sl.registerLazySingleton(() => DeletePot(sl()));
+  // param1 = goals or seasonal budgets
+  sl.registerFactoryParam<PotsCubit, PotKind, void>(
+    (kind, _) => PotsCubit(
+      kind: kind,
+      watchPots: sl(),
+      savePot: sl(),
+      moveMoney: sl(),
+      deletePot: sl(),
+    ),
   );
 
   // Stats

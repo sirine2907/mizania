@@ -19,12 +19,14 @@ void main() {
       const UserProfile(name: 'Yasmine', paydayDay: 27, monthlyIncome: 1800000),
     );
     await db.customStatement('DROP TABLE budgets');
+    await db.customStatement('DROP TABLE savings_pots');
     await db.customStatement('PRAGMA user_version = 1');
     await db.close();
 
     db = AppDatabase(NativeDatabase(file));
 
     expect(await db.select(db.budgets).get(), isEmpty);
+    expect(await db.select(db.savingsPots).get(), isEmpty);
     final profile = await ProfileRepositoryImpl(
       ProfileLocalDataSourceImpl(db),
     ).watchProfile().first;

@@ -4,6 +4,9 @@ import 'package:mizania/core/database/app_database.dart';
 import 'package:mizania/features/budgets/data/datasources/budget_local_data_source.dart';
 import 'package:mizania/features/budgets/data/repositories/budget_repository_impl.dart';
 import 'package:mizania/features/profile/data/datasources/profile_local_data_source.dart';
+import 'package:mizania/features/savings/data/datasources/savings_local_data_source.dart';
+import 'package:mizania/features/savings/data/repositories/savings_repository_impl.dart';
+import 'package:mizania/features/savings/domain/entities/savings_pot.dart';
 import 'package:mizania/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:mizania/features/profile/domain/entities/user_profile.dart';
 import 'package:mizania/features/transactions/data/datasources/transaction_local_data_source.dart';
@@ -224,4 +227,106 @@ Future<void> seedFigmaStats(AppDatabase db) async {
   await spend('transport', 88700, DateTime(2025, 10, 12));
   await spend('recharge', 77600, DateTime(2025, 10, 15));
   await spend('steg', 44400, DateTime(2025, 10, 20));
+}
+
+/// The four cards of the Figma Seasonal frame.
+Future<void> seedFigmaSeasonal(AppDatabase db) async {
+  final savings = SavingsRepositoryImpl(SavingsLocalDataSourceImpl(db));
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.seasonal,
+      name: 'Ramadan 2026',
+      emoji: '🌙',
+      tone: CategoryTone.violet,
+      target: 900000,
+      saved: 320000,
+      date: DateTime(2026, 2, 18),
+      days: 30,
+    ),
+  );
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.seasonal,
+      name: 'Aïd el-Kebir',
+      emoji: '🐑',
+      tone: CategoryTone.mint,
+      target: 1200000,
+      saved: 150000,
+      date: DateTime(2026, 5, 27),
+    ),
+  );
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.seasonal,
+      name: 'Rentrée scolaire',
+      emoji: '🎒',
+      tone: CategoryTone.sky,
+      target: 450000,
+      saved: 40000,
+      date: DateTime(2026, 9, 15),
+    ),
+  );
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.seasonal,
+      name: 'Summer & weddings',
+      emoji: '☀️',
+      tone: CategoryTone.yellow,
+      target: 800000,
+      saved: 610000,
+      date: DateTime(2026, 7, 1),
+      days: 62,
+    ),
+  );
+}
+
+/// The Figma Savings goals frame: the emergency fund reached 3 months
+/// early, then three goals on the way.
+Future<void> seedFigmaGoals(AppDatabase db) async {
+  final savings = SavingsRepositoryImpl(SavingsLocalDataSourceImpl(db));
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.goal,
+      name: 'Emergency fund',
+      emoji: '🛡️',
+      tone: CategoryTone.mint,
+      target: 500000,
+      saved: 500000,
+      date: DateTime(2026, 1, 30),
+      reachedAt: DateTime(2025, 10, 28),
+    ),
+  );
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.goal,
+      name: 'Vacances Djerba',
+      emoji: '🏖️',
+      tone: CategoryTone.yellow,
+      target: 1200000,
+      saved: 744000,
+      date: DateTime(2027, 6, 30),
+    ),
+  );
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.goal,
+      name: 'New phone',
+      emoji: '📱',
+      tone: CategoryTone.violet,
+      target: 1500000,
+      saved: 570000,
+      date: DateTime(2026, 12, 31),
+    ),
+  );
+  await savings.add(
+    SavingsPot(
+      kind: PotKind.goal,
+      name: 'Laptop',
+      emoji: '💻',
+      tone: CategoryTone.sky,
+      target: 2200000,
+      saved: 330000,
+      date: DateTime(2027, 9, 30),
+    ),
+  );
 }

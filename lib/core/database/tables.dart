@@ -62,3 +62,33 @@ class Budgets extends Table {
   @override
   Set<Column> get primaryKey => {categoryId};
 }
+
+/// Money put aside: a savings goal (laptop, Djerba...) or a seasonal
+/// budget (Ramadan, Aïd, rentrée...). Both fill up towards a target.
+@DataClassName('PotRecord')
+class SavingsPots extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// goal or seasonal
+  TextColumn get kind => text()();
+  TextColumn get name => text()();
+  TextColumn get emoji => text()();
+
+  /// coral, sky, mint, yellow or violet
+  TextColumn get tone => text()();
+
+  /// Millimes.
+  IntColumn get target => integer()();
+
+  /// Millimes.
+  IntColumn get saved => integer().withDefault(const Constant(0))();
+
+  /// Goal: the deadline. Seasonal: the day it starts.
+  DateTimeColumn get date => dateTime().nullable()();
+
+  /// Seasonal only: how many days it lasts (30 for Ramadan).
+  IntColumn get days => integer().nullable()();
+
+  /// Set the first time [saved] reaches [target].
+  DateTimeColumn get reachedAt => dateTime().nullable()();
+}
