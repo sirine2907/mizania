@@ -2,6 +2,12 @@ import 'package:get_it/get_it.dart';
 
 import 'core/database/app_database.dart';
 import 'core/notifications/reminder_scheduler.dart';
+import 'features/budgets/data/datasources/budget_local_data_source.dart';
+import 'features/budgets/data/repositories/budget_repository_impl.dart';
+import 'features/budgets/domain/repositories/budget_repository.dart';
+import 'features/budgets/domain/usecases/set_budget.dart';
+import 'features/budgets/domain/usecases/watch_budgets.dart';
+import 'features/budgets/presentation/bloc/budgets_bloc.dart';
 import 'features/home/domain/usecases/watch_home_overview.dart';
 import 'features/home/presentation/bloc/home_bloc.dart';
 import 'features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -99,6 +105,20 @@ Future<void> initDependencies({
       restoreTransaction: sl(),
     ),
   );
+  // Budgets
+  sl.registerLazySingleton<BudgetLocalDataSource>(
+    () => BudgetLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<BudgetRepository>(() => BudgetRepositoryImpl(sl()));
+  sl.registerLazySingleton(
+    () => WatchBudgets(profiles: sl(), transactions: sl(), budgets: sl()),
+  );
+  sl.registerLazySingleton(() => SetBudget(sl()));
+  sl.registerLazySingleton(() => RemoveBudget(sl()));
+  sl.registerFactory(
+    () => BudgetsBloc(watchBudgets: sl(), setBudget: sl(), removeBudget: sl()),
+  );
+
   // Settings (the Me tab)
   sl.registerLazySingleton(() => GetSavingStreak(sl()));
   sl.registerFactory(

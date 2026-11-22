@@ -50,3 +50,15 @@ class Transactions extends Table {
   DateTimeColumn get date => dateTime()();
   TextColumn get emoji => text().nullable()();
 }
+
+/// Monthly limit for one expense category. It restarts every payday.
+@DataClassName('BudgetRecord')
+class Budgets extends Table {
+  TextColumn get categoryId => text().references(Categories, #id)();
+
+  /// Millimes.
+  IntColumn get limitAmount => integer()();
+
+  @override
+  Set<Column> get primaryKey => {categoryId};
+}

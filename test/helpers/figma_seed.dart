@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizania/core/database/app_database.dart';
+import 'package:mizania/features/budgets/data/datasources/budget_local_data_source.dart';
+import 'package:mizania/features/budgets/data/repositories/budget_repository_impl.dart';
 import 'package:mizania/features/profile/data/datasources/profile_local_data_source.dart';
 import 'package:mizania/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:mizania/features/profile/domain/entities/user_profile.dart';
@@ -93,6 +95,18 @@ Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
   throw TestFailure('Never found $finder');
 }
 
+/// Same as [pumpUntilFound], until [finder] is gone.
+Future<void> pumpUntilGone(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 100; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+    if (finder.evaluate().isEmpty) return;
+  }
+  throw TestFailure('Still found $finder');
+}
+
 /// Removes the app before the database closes, so no stream is left open.
 Future<void> closeAfterTest(WidgetTester tester, AppDatabase db) async {
   await tester.pumpWidget(const SizedBox());
@@ -128,4 +142,46 @@ Future<void> seedFigmaSettings(AppDatabase db) async {
       date: DateTime(2025, month, 10),
     );
   }
+}
+
+/// The data behind the Figma Budgets frame: paid on the 27th, five
+/// budgets, and what was spent in each since Oct 27.
+Future<void> seedFigmaBudgets(AppDatabase db) async {
+  final profiles = ProfileRepositoryImpl(ProfileLocalDataSourceImpl(db));
+  await profiles.saveProfile(
+    const UserProfile(name: 'Yasmine', paydayDay: 27, monthlyIncome: 1800000),
+  );
+
+  final transactions = TransactionRepositoryImpl(
+    TransactionLocalDataSourceImpl(db),
+  );
+  final categories = {
+    for (final c in await transactions.getCategories(CategoryKind.expense))
+      c.id: c,
+  };
+  final budgets = BudgetRepositoryImpl(BudgetLocalDataSourceImpl(db));
+
+  Future<void> budget(String categoryId, int limit, int spent) async {
+    await budgets.setLimit(categoryId, limit);
+    await transactions.add(
+      title: categories[categoryId]!.name,
+      category: categories[categoryId]!,
+      amount: -spent,
+      date: DateTime(2025, 10, 28, 12),
+    );
+  }
+
+  await budget('cafe', 150000, 132000);
+  await budget('transport', 200000, 90000);
+  await budget('marche', 350000, 210000);
+  await budget('steg', 150000, 45000);
+  await budget('recharge', 30000, 42500);
+
+  // Before payday, so not in this pay month
+  await transactions.add(
+    title: 'Café',
+    category: categories['cafe']!,
+    amount: -50000,
+    date: DateTime(2025, 10, 20),
+  );
 }
