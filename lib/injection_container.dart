@@ -1,7 +1,13 @@
 import 'package:get_it/get_it.dart';
 
 import 'core/database/app_database.dart';
+import 'core/files/file_share.dart';
 import 'core/notifications/reminder_scheduler.dart';
+import 'features/backup/data/datasources/backup_local_data_source.dart';
+import 'features/backup/data/repositories/backup_repository_impl.dart';
+import 'features/backup/domain/repositories/backup_repository.dart';
+import 'features/backup/domain/usecases/backup_usecases.dart';
+import 'features/backup/presentation/backup_cubit.dart';
 import 'features/budgets/data/datasources/budget_local_data_source.dart';
 import 'features/budgets/data/repositories/budget_repository_impl.dart';
 import 'features/budgets/domain/repositories/budget_repository.dart';
@@ -47,16 +53,19 @@ import 'features/transactions/presentation/quick_add/cubit/quick_add_cubit.dart'
 
 final sl = GetIt.instance;
 
-/// Tests pass their own in-memory [database] and a fake [reminders].
+/// Tests pass their own in-memory [database], a fake [reminders] and
+/// fake [files].
 Future<void> initDependencies({
   AppDatabase? database,
   ReminderScheduler? reminders,
+  FileShare? files,
 }) async {
   // Core
   sl.registerLazySingleton<AppDatabase>(() => database ?? AppDatabase.open());
   sl.registerLazySingleton<ReminderScheduler>(
     () => reminders ?? LocalReminderScheduler(),
   );
+  sl.registerLazySingleton<FileShare>(() => files ?? PlatformFileShare());
 
   // Profile
   sl.registerLazySingleton<ProfileLocalDataSource>(
@@ -177,6 +186,23 @@ Future<void> initDependencies({
     () => WatchStats(profiles: sl(), transactions: sl()),
   );
   sl.registerFactory(() => StatsBloc(watchStats: sl()));
+
+  // Backup & export
+  sl.registerLazySingleton(() => BackupLocalDataSource(sl()));
+  sl.registerLazySingleton<BackupRepository>(() => BackupRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => CreateBackup(sl()));
+  sl.registerLazySingleton(() => RestoreBackup(sl()));
+  sl.registerLazySingleton(() => ExportTransactionsCsv(sl()));
+  sl.registerFactory(
+    () => BackupCubit(
+      createBackup: sl(),
+      restoreBackup: sl(),
+      exportCsv: sl(),
+      files: sl(),
+      watchProfile: sl(),
+      syncReminder: sl(),
+    ),
+  );
 
   // Settings (the Me tab)
   sl.registerLazySingleton(() => GetSavingStreak(sl()));

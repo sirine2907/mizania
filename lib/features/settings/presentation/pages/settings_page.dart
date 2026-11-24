@@ -8,6 +8,7 @@ import '../../../../core/widgets/mizania_switch.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/settings_list.dart';
 import '../../../../injection_container.dart';
+import '../../../backup/presentation/backup_page.dart';
 import '../../../kredi/presentation/pages/kredi_page.dart';
 import '../../../savings/presentation/pages/goals_page.dart';
 import '../../../savings/presentation/pages/seasonal_page.dart';
@@ -165,6 +166,12 @@ class _SettingsContent extends StatelessWidget {
                 value: formatTime(profile.reminderMinutes),
                 onTap: () => _pickTime(context, profile.reminderMinutes),
               ),
+            SettingsRow(
+              emoji: '☁️',
+              tint: AppColors.tintSky,
+              label: 'Backup & export',
+              onTap: () => Navigator.of(context).push(BackupPage.route()),
+            ),
           ],
         ),
       ],
