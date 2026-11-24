@@ -7,7 +7,7 @@ import 'tables.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Profiles, Categories, Transactions, Budgets, SavingsPots],
+  tables: [Profiles, Categories, Transactions, Budgets, SavingsPots, Debts],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
@@ -20,8 +20,9 @@ class AppDatabase extends _$AppDatabase {
   // 1: profile, categories, transactions
   // 2: budgets
   // 3: savings pots (goals and seasonal budgets)
+  // 4: debts (kredi)
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration {
@@ -35,6 +36,7 @@ class AppDatabase extends _$AppDatabase {
       onUpgrade: (migrator, from, to) async {
         if (from < 2) await migrator.createTable(budgets);
         if (from < 3) await migrator.createTable(savingsPots);
+        if (from < 4) await migrator.createTable(debts);
       },
       beforeOpen: (details) async {
         await customStatement('PRAGMA foreign_keys = ON');

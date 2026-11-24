@@ -10,6 +10,11 @@ import 'features/budgets/domain/usecases/watch_budgets.dart';
 import 'features/budgets/presentation/bloc/budgets_bloc.dart';
 import 'features/home/domain/usecases/watch_home_overview.dart';
 import 'features/home/presentation/bloc/home_bloc.dart';
+import 'features/kredi/data/datasources/kredi_local_data_source.dart';
+import 'features/kredi/data/repositories/kredi_repository_impl.dart';
+import 'features/kredi/domain/repositories/kredi_repository.dart';
+import 'features/kredi/domain/usecases/kredi_usecases.dart';
+import 'features/kredi/presentation/cubit/kredi_cubit.dart';
 import 'features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'features/profile/data/datasources/profile_local_data_source.dart';
 import 'features/profile/data/repositories/profile_repository_impl.dart';
@@ -146,6 +151,24 @@ Future<void> initDependencies({
       savePot: sl(),
       moveMoney: sl(),
       deletePot: sl(),
+    ),
+  );
+
+  // Kredi
+  sl.registerLazySingleton<KrediLocalDataSource>(
+    () => KrediLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<KrediRepository>(() => KrediRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => WatchKredi(sl()));
+  sl.registerLazySingleton(() => SaveDebt(sl()));
+  sl.registerLazySingleton(() => MarkDebtPaid(sl()));
+  sl.registerLazySingleton(() => DeleteDebt(sl()));
+  sl.registerFactory(
+    () => KrediCubit(
+      watchKredi: sl(),
+      saveDebt: sl(),
+      markDebtPaid: sl(),
+      deleteDebt: sl(),
     ),
   );
 

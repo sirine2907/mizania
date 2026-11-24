@@ -92,3 +92,21 @@ class SavingsPots extends Table {
   /// Set the first time [saved] reaches [target].
   DateTimeColumn get reachedAt => dateTime().nullable()();
 }
+
+/// Kredi: money lent to a friend, or borrowed from one.
+@DataClassName('DebtRecord')
+class Debts extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get person => text()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+
+  /// Millimes, always positive. [direction] says who owes who.
+  IntColumn get amount => integer()();
+
+  /// theyOwe (they owe me) or iOwe
+  TextColumn get direction => text()();
+  DateTimeColumn get date => dateTime()();
+
+  /// Set when it's paid back. Paid ones leave the list.
+  DateTimeColumn get paidAt => dateTime().nullable()();
+}

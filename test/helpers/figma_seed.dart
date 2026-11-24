@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mizania/core/database/app_database.dart';
 import 'package:mizania/features/budgets/data/datasources/budget_local_data_source.dart';
 import 'package:mizania/features/budgets/data/repositories/budget_repository_impl.dart';
+import 'package:mizania/features/kredi/data/datasources/kredi_local_data_source.dart';
+import 'package:mizania/features/kredi/data/repositories/kredi_repository_impl.dart';
+import 'package:mizania/features/kredi/domain/entities/debt.dart';
 import 'package:mizania/features/profile/data/datasources/profile_local_data_source.dart';
 import 'package:mizania/features/savings/data/datasources/savings_local_data_source.dart';
 import 'package:mizania/features/savings/data/repositories/savings_repository_impl.dart';
@@ -327,6 +330,37 @@ Future<void> seedFigmaGoals(AppDatabase db) async {
       target: 2200000,
       saved: 330000,
       date: DateTime(2027, 9, 30),
+    ),
+  );
+}
+
+/// The Figma Kredi frame: Amine, Nour and Skander owe 145,000 DT in all,
+/// the oldest since Oct 18. Plus one the other way.
+Future<void> seedFigmaKredi(AppDatabase db) async {
+  final kredi = KrediRepositoryImpl(KrediLocalDataSourceImpl(db));
+
+  Future<void> lent(String person, String note, int amount, DateTime date) {
+    return kredi.add(
+      Debt(
+        person: person,
+        note: note,
+        amount: amount,
+        direction: DebtDirection.theyOwe,
+        date: date,
+      ),
+    );
+  }
+
+  await lent('Amine', 'Concert tickets', 60000, DateTime(2025, 10, 18));
+  await lent('Nour', 'Lunch at Lac 2', 35000, DateTime(2025, 10, 25));
+  await lent('Skander', 'Rent share', 50000, DateTime(2025, 10, 27));
+  await kredi.add(
+    Debt(
+      person: 'Ines',
+      note: 'Taxi to the airport',
+      amount: 20000,
+      direction: DebtDirection.iOwe,
+      date: DateTime(2025, 10, 29),
     ),
   );
 }

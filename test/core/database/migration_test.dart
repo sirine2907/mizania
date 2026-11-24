@@ -20,6 +20,7 @@ void main() {
     );
     await db.customStatement('DROP TABLE budgets');
     await db.customStatement('DROP TABLE savings_pots');
+    await db.customStatement('DROP TABLE debts');
     await db.customStatement('PRAGMA user_version = 1');
     await db.close();
 
@@ -27,6 +28,7 @@ void main() {
 
     expect(await db.select(db.budgets).get(), isEmpty);
     expect(await db.select(db.savingsPots).get(), isEmpty);
+    expect(await db.select(db.debts).get(), isEmpty);
     final profile = await ProfileRepositoryImpl(
       ProfileLocalDataSourceImpl(db),
     ).watchProfile().first;

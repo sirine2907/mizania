@@ -8,6 +8,7 @@ import '../../../../core/widgets/mizania_switch.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/settings_list.dart';
 import '../../../../injection_container.dart';
+import '../../../kredi/presentation/pages/kredi_page.dart';
 import '../../../savings/presentation/pages/goals_page.dart';
 import '../../../savings/presentation/pages/seasonal_page.dart';
 import '../cubit/settings_cubit.dart';
@@ -92,6 +93,12 @@ class _SettingsContent extends StatelessWidget {
               tint: AppColors.tintViolet,
               label: 'Seasonal budgets',
               onTap: () => Navigator.of(context).push(SeasonalPage.route()),
+            ),
+            SettingsRow(
+              emoji: '🤝',
+              tint: AppColors.tintMint,
+              label: 'Kredi',
+              onTap: () => Navigator.of(context).push(KrediPage.route()),
             ),
           ],
         ),
