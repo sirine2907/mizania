@@ -64,6 +64,7 @@ dev_dependencies:
   mocktail: ^1.0.5
   drift_dev: 2.31.0
   build_runner: 2.11.0
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -89,3 +90,13 @@ flutter:
           weight: 700
         - asset: assets/fonts/Outfit-ExtraBold.ttf
           weight: 800
+
+# App icon, drawn by tool/app_icon/make_app_icon_test.dart.
+# Regenerate with: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/background.png"
+  adaptive_icon_foreground: "assets/icon/foreground.png"
+  remove_alpha_ios: true
